@@ -1,4 +1,39 @@
-# ⚙ Pháo Đài Cơ Khí — Trigonometry Defense · v4.0.0
+# ⚙ Pháo Đài Cơ Khí Online — Trigonometry Defense · v5.0.0
+
+**Game thủ thành giáo dục phong cách Steampunk** cho **Toán 9 – Tỉ số lượng giác của góc nhọn** (SGK *Kết nối tri thức với cuộc sống*), nay có **tài khoản, lớp học, nhiệm vụ và đồng bộ đám mây**.
+
+🔗 Bản online: **https://minigame-tslgcgn-phao-dai-co-khi.vercel.app**
+
+## Có gì mới trong v5 (Online)
+
+| Vai trò | Làm được gì |
+|---|---|
+| **Khách** | Chơi ngay, không cần tài khoản; tiến trình lưu trên trình duyệt. |
+| **Học sinh** | Tự đăng ký bằng **tên đăng nhập** (không cần email, không chờ duyệt) · vào lớp bằng mã 8 ký tự hoặc lời mời · làm **nhiệm vụ** · thông báo · bảng xếp hạng lớp (tắt mặc định, dùng biệt danh, tự ẩn được) · đồng bộ tiến trình nhiều thiết bị, chơi được khi mất mạng. |
+| **Giáo viên** | Đăng ký bằng email → **chờ quản trị viên duyệt** · tạo nhiều lớp, mã lớp, mời học sinh theo tên đăng nhập · giao nhiệm vụ theo 5 nhóm kỹ năng · thống kê lớp (lọc theo ngày, nhiệm vụ, kỹ năng) · xuất **Excel/CSV** (có chế độ ẩn danh). |
+| **Quản trị viên** | Duyệt/từ chối/yêu cầu bổ sung/thu hồi giáo viên · khóa/mở khóa · chuyển lớp · cấp mật khẩu tạm cho học sinh sau khi xác minh · nhật ký hệ thống · xác thực hai lớp (MFA). |
+
+Ngân hàng 228 câu, toán học, cơ chế chiến đấu và toàn bộ nội dung game **không đổi**. Kết quả học tập được **máy chủ chấm lại** từ đáp án học sinh nộp.
+
+Tài liệu: [STUDENT_GUIDE](STUDENT_GUIDE.md) · [TEACHER_GUIDE](TEACHER_GUIDE.md) · [ADMIN_GUIDE](ADMIN_GUIDE.md) · [DATABASE_SCHEMA](DATABASE_SCHEMA.md) · [DEPLOYMENT](DEPLOYMENT.md) · [SECURITY](SECURITY.md) · [QA_REPORT](QA_REPORT.md) · [DEVELOPMENT_STATUS](DEVELOPMENT_STATUS.md) · [CHANGELOG](CHANGELOG.md)
+
+### Cấu trúc thêm ở v5
+```
+dashboard.html            Trung tâm quản lý (giáo viên / quản trị)
+js/online-config.js       URL Supabase + publishable key (công khai, RLS bảo vệ)
+js/cloud.js               Đăng nhập, không gian lưu riêng theo tài khoản, hàng đợi đồng bộ
+js/portal.js              Cổng tài khoản steampunk, trang chờ duyệt/bị khóa, menu tài khoản
+js/student-center.js      Trung tâm học sinh
+js/dashboard.js           Trang quản lý · js/export-lite.js  Xuất CSV/XLSX an toàn
+supabase/migrations/      Schema, RLS, RPC · supabase/functions/  Edge Functions
+supabase/tests/rls_test.sql  52 ca kiểm thử phân quyền (luôn rollback)
+tools/build.cjs           Build cho Vercel (tự host supabase-js) · vercel.json  CSP + security headers
+```
+Chạy kiểm thử: `npm test` (613 + 52 + 32 + 24 đạt).
+
+---
+
+# Phần game (giữ nguyên từ v4)
 
 **Game thủ thành giáo dục phong cách Steampunk** dành cho **Toán 9 – Bài 11: Tỉ số lượng giác của góc nhọn** (SGK *Kết nối tri thức với cuộc sống*, tập một, các trang 66–70).
 
@@ -14,7 +49,7 @@ Phiên bản 4.0 nâng cấp từ 3.1.0. Ngân hàng 228 câu, sáu khu vực, 6
 2. Mở thư mục `PhaoDaiCoKhi_Enhanced`.
 3. Mở `index.html` bằng Chrome, Edge hoặc Firefox. Trên Windows có thể bấm đúp `CHAY_GAME.bat`.
 
-Game chạy **hoàn toàn offline**: không cần cài đặt, tài khoản, máy chủ hay Internet. Nếu trình duyệt hạn chế mở tệp cục bộ, có thể chạy `node tools/serve.cjs` (cần Node.js) rồi mở `http://localhost:5173`.
+Bản tải về chạy **offline ở chế độ khách** (không cần cài đặt hay Internet); tài khoản, lớp học và đồng bộ chỉ có ở bản online. Nếu trình duyệt hạn chế mở tệp cục bộ, có thể chạy `node tools/serve.cjs` (cần Node.js) rồi mở `http://localhost:5173`.
 
 ## 2. Các chế độ
 

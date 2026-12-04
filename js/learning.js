@@ -11,7 +11,7 @@
     {id:4,name:'Giá trị góc đặc biệt',short:'Góc đặc biệt',zone:'Đường Ray Thép',color:'#9C86D8'},
     {id:5,name:'Tỉ số lượng giác của hai góc phụ nhau',short:'Góc phụ',zone:'Xưởng Trên Không',color:'#6FB4E0'}
   ];
-  const MODES={journey:'Hành trình',support:'Luyện tập hỗ trợ',quick:'Luyện tập nhanh',review:'Ôn tập lỗi sai'};
+  const MODES={journey:'Hành trình',support:'Luyện tập hỗ trợ',quick:'Luyện tập nhanh',review:'Ôn tập lỗi sai',assignment:'Nhiệm vụ được giao'};
   const skillOf=q=>q?.phase||Math.min(5,q?.map||1);
   const nowISO=()=>new Date().toISOString();
   const rid=(p)=>p+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -27,19 +27,23 @@
      carried over as clearly-labelled legacy figures, never turned into fake per-question rows. */
   function migrate(save){const d=fresh();const t=save?.totals;if(t&&(t.attempts>0||Object.keys(save.maps||{}).length)){d.legacy={fromVersion:'3.1.0',migratedAt:nowISO(),correct:t.correct||0,attempts:t.attempts||0,score:t.score||0,seconds:t.seconds||0,maps:Object.fromEntries(Object.entries(save.maps||{}).map(([k,m])=>[k,{stars:m.stars,accuracy:m.accuracy,plays:m.plays}]))};}return d;}
   class Learning{
-    constructor(save){this.saveRef=save;let parsed=null;try{parsed=sane(JSON.parse(read(KEY)));}catch(_){parsed=null;}this.corrupt=!parsed&&read(KEY)!==null;this.d=parsed||migrate(save);if(!parsed)this.persist();this.live={};}
-    persist(){if(this.d.items.length>MAX_ITEMS)this.d.items=this.d.items.slice(-MAX_ITEMS);return write(KEY,JSON.stringify(this.d));}
+    constructor(save){this.saveRef=save;let parsed=null;try{parsed=sane(JSON.parse(read(T.ns(KEY))));}catch(_){parsed=null;}this.corrupt=!parsed&&read(T.ns(KEY))!==null;this.d=parsed||migrate(save);if(!parsed)this.persist();this.live={};}
+    persist(){if(T.noPersist)return true;if(this.d.items.length>MAX_ITEMS)this.d.items=this.d.items.slice(-MAX_ITEMS);const ok=write(T.ns(KEY),JSON.stringify(this.d));try{Learning.onPersist?.(this);}catch(_){}return ok;}
+    /* v5 cloud sync: every change bumps .v; the sync queue sends records whose v > sv (synced version). */
+    touch(o){if(o)o.v=(o.v||0)+1;return o;}
     get data(){return this.d;}
-    start(mode,meta={}){const id=rid('PH');this.d.sessions[id]={id,mode,map:meta.map??null,skills:meta.skills||null,startedAt:nowISO(),endedAt:null,completed:false,planned:meta.planned||null};this.persist();return id;}
+    start(mode,meta={}){const id=rid('PH');this.d.sessions[id]=this.touch({id,mode,map:meta.map??null,skills:meta.skills||null,startedAt:nowISO(),endedAt:null,completed:false,planned:meta.planned||null,assignmentId:meta.assignmentId||null});this.persist();return id;}
     ensureSession(sid,mode,meta){if(sid&&this.d.sessions[sid])return sid;return this.start(mode,meta);}
-    end(sid,completed=false,extra={}){const s=this.d.sessions[sid];if(!s)return;s.endedAt=nowISO();s.completed=!!completed;Object.assign(s,extra);this.persist();}
+    end(sid,completed=false,extra={}){const s=this.d.sessions[sid];if(!s)return;s.endedAt=nowISO();s.completed=!!completed;Object.assign(s,extra);this.touch(s);this.persist();}
     item(sid,q){if(!sid||!q)return null;const key=sid+'|'+q.id;let it=this.live[key]||this.d.items.find(i=>i.sid===sid&&i.qid===q.id);
       if(!it){const s=this.d.sessions[sid];it={sid,qid:q.id,skill:skillOf(q),map:q.map,mode:s?.mode||'journey',at:nowISO(),tries:0,wrong:0,firstTry:null,solved:false,hintLevel:0,hintsUsed:0,solutionViewed:false,seconds:0};this.d.items.push(it);}
       this.live[key]=it;return it;}
     tick(sid,q,sec=1){const it=this.item(sid,q);if(it&&!it.solved){it.seconds+=sec;}this.d.activeSeconds+=sec;}
-    wrong(sid,q){const it=this.item(sid,q);if(!it||it.solved)return it;it.tries++;it.wrong++;if(it.firstTry===null)it.firstTry=false;this.flag(q.id,'wrong');this.persist();return it;}
-    hint(sid,q,level){const it=this.item(sid,q);if(!it)return it;if(level>it.hintLevel){it.hintsUsed+=level-it.hintLevel;it.hintLevel=level;}if(level>=4)it.solutionViewed=true;if(level>=2)this.flag(q.id,level>=4?'solution':'hints');this.persist();return it;}
-    solve(sid,q){const it=this.item(sid,q);if(!it||it.solved)return it;it.tries++;it.solved=true;if(it.firstTry===null)it.firstTry=true;it.solvedAt=nowISO();
+    wrong(sid,q){const it=this.item(sid,q);if(!it||it.solved)return it;it.tries++;it.wrong++;this.touch(it);if(it.firstTry===null)it.firstTry=false;this.flag(q.id,'wrong');this.persist();return it;}
+    hint(sid,q,level){const it=this.item(sid,q);if(!it)return it;if(level>it.hintLevel){it.hintsUsed+=level-it.hintLevel;it.hintLevel=level;this.touch(it);}if(level>=4)it.solutionViewed=true;if(level>=2)this.flag(q.id,level>=4?'solution':'hints');this.persist();return it;}
+    solve(sid,q,given){const it=this.item(sid,q);if(!it||it.solved)return it;it.tries++;it.solved=true;if(it.firstTry===null)it.firstTry=true;it.solvedAt=nowISO();
+      /* the submitted final answer travels with the record so the server can verify it */
+      if(given!==undefined){try{it.answer=JSON.parse(JSON.stringify(given));}catch(_){}}this.touch(it);
       const s=this.d.sessions[sid];if(s?.mode==='review'&&it.firstTry&&it.hintLevel<2&&this.d.review[q.id]&&!this.d.review[q.id].cleared){this.d.review[q.id].cleared=nowISO();this.d.reviewCleared++;it.reviewCleared=true;}
       this.persist();return it;}
     flag(qid,reason){const r=this.d.review[qid]||{reasons:[],added:nowISO(),cleared:null,times:0};if(!r.reasons.includes(reason))r.reasons.push(reason);if(r.cleared){r.cleared=null;r.added=nowISO();}r.times++;this.d.review[qid]=r;}
@@ -81,8 +85,8 @@
       else{const rows=parseCSV(text);if(rows.length<1||rows[0].length!==CSV_KEYS.length)throw Error('Cấu trúc cột CSV không khớp tệp xuất của game.');out.rows=rows.slice(1).map(r=>Object.fromEntries(CSV_KEYS.map((k,i)=>[k,r[i]])));out.rows.forEach(r=>r.source=name);}
       const ok=[];for(const r of out.rows){if(validRow(r,bankIds))ok.push(r);else out.rejected++;}out.rows=ok;}catch(e){out.error=e.message||'Không đọc được tệp.';out.rows=[];}return out;}
   class TeacherData{
-    constructor(){try{this.d=JSON.parse(read(TEACHER_KEY))||null;}catch(_){this.d=null;}if(!this.d||!Array.isArray(this.d.rows))this.d={rows:[],files:[]};}
-    persist(){return write(TEACHER_KEY,JSON.stringify(this.d));}
+    constructor(){try{this.d=JSON.parse(read(T.ns(TEACHER_KEY)))||null;}catch(_){this.d=null;}if(!this.d||!Array.isArray(this.d.rows))this.d={rows:[],files:[]};}
+    persist(){return write(T.ns(TEACHER_KEY),JSON.stringify(this.d));}
     add(results){let added=0,dup=0;const seen=new Set(this.d.rows.map(r=>r.sessionId+'|'+r.questionId+'|'+r.learnerId));for(const res of results){if(res.error)continue;for(const r of res.rows){const k=r.sessionId+'|'+r.questionId+'|'+r.learnerId;if(seen.has(k)){dup++;continue;}seen.add(k);this.d.rows.push({...r,tries:+r.tries,wrong:+r.wrong,firstTry:+r.firstTry,correctAfterRetry:+r.correctAfterRetry,solved:+r.solved,hintsUsed:+r.hintsUsed,maxHintLevel:+r.maxHintLevel||0,solutionViewed:+r.solutionViewed||0,seconds:+r.seconds,skill:+r.skill,sessionCompleted:+r.sessionCompleted||0});added++;}this.d.files.push({file:res.file,at:nowISO(),rows:res.rows.length,rejected:res.rejected});}this.persist();return {added,dup};}
     clear(){this.d={rows:[],files:[]};this.persist();}
   }

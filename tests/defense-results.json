@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04T13:12:52.616Z",
+  "date": "2026-12-04T15:59:20.705Z",
   "passed": 52,
   "failed": 0,
   "total": 52,
@@ -198,7 +198,7 @@
       "passed": true
     },
     {
-      "name": "Teacher preview leaves real progress untouched; PIN retained",
+      "name": "Teacher preview leaves real progress untouched; no client-side teacher PIN",
       "passed": true
     },
     {

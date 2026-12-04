@@ -1,13 +1,18 @@
 {
   "name": "mechanical-fortress",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
-  "description": "Offline premium steampunk tower defense with the unchanged grade-9 trigonometry question bank, practice modes, learning profile and teacher control center",
+  "description": "Pháo đài Cơ Khí Online: steampunk tower defense for grade-9 trigonometry (unchanged question bank) with Supabase accounts, classes, assignments and cloud sync",
   "scripts": {
     "dev": "node tools/serve.cjs",
     "start": "node tools/serve.cjs",
-    "test": "node tests/run-tests.cjs && node tests/defense-tests.cjs && node tests/v4-tests.cjs",
+    "build": "node tools/build.cjs",
+    "test": "node tests/run-tests.cjs && node tests/defense-tests.cjs && node tests/v4-tests.cjs && node tests/v5-tests.cjs",
     "export-bank": "node tools/export-bank.cjs",
+    "gen-bank-seed": "node tools/gen-bank-seed.cjs",
     "test:browser": "node tests/browser-qa.cjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0"
   }
 }

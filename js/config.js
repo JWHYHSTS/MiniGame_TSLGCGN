@@ -1,6 +1,9 @@
 globalThis.Trig = globalThis.Trig || {};
+/* Local storage keys are namespaced per signed-in account so two students on one
+   shared computer never see each other's progress. Guests use the plain key. */
+Trig.ns = key => (Trig.Account && Trig.Account.ns) ? key + '::' + Trig.Account.ns : key;
 Trig.CONFIG = Object.freeze({
-  VERSION:'4.0.0', TEACHER_PASSWORD:'05067379', SAVE_KEY:'mechanical-fortress-v3',
+  VERSION:'5.0.0', SAVE_KEY:'mechanical-fortress-v3',
   SESSION_KEY:'mechanical-fortress-session-v3', BASE_SCORE:100,
   MAPS:[
     {id:1,name:'XƯỞNG ĐÚC',title:'Tuyến phòng thủ đầu tiên',brief:'Robot đi theo băng chuyền đến căn cứ cuối đường. Đọc bản vẽ ba cạnh để cấp năng lượng cho pháo đài.',mechanic:'Nhận biết cạnh · Đặt tháp dọc băng chuyền',color:'#ffc179',altitude:'KHU 01',count:10,crystal:'SIN',scene:'foundry'},
