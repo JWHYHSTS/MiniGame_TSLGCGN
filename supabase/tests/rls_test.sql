@@ -11,11 +11,23 @@ declare
 begin
   -- helper closures are emulated with inline blocks
   -- ---------- signup trigger
-  begin
-    insert into auth.users(id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
-    values (x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'hacker@student.phaodaicokhi.invalid', '{}', '{}', now(), now());
-    out := out || E'\nFAIL direct student-namespace signup accepted'; fail := fail + 1;
-  exception when others then out := out || E'\nPASS direct student-namespace signup rejected'; pass := pass + 1; end;
+  -- public signUp into the student namespace (no server flag, even with role in user_metadata)
+  insert into auth.users(id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+  values (x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'hacker@student.phaodaicokhi.invalid', '{}', '{"role":"student","account_type":"teacher"}', now(), now());
+  select count(*) into n from public.profiles where id = x and role = 'none' and username is null;
+  if n = 1 then pass := pass + 1; out := out || E'\nPASS public sign-up into student namespace gets NO role'; else fail := fail + 1; out := out || E'\nFAIL student namespace placeholder'; end if;
+  update auth.users set raw_user_meta_data = '{"pdk_flow":"student-signup","pdk_username":"hacker"}' where id = x;
+  select count(*) into n from public.profiles where id = x and role = 'none';
+  if n = 1 then pass := pass + 1; out := out || E'\nPASS user_metadata flag cannot create a student'; else fail := fail + 1; out := out || E'\nFAIL user_metadata escalation'; end if;
+  if public.svc_clear_student_squatter('hacker@student.phaodaicokhi.invalid') then pass := pass + 1; out := out || E'\nPASS unconfirmed squatter can be cleared by the signup function'; else fail := fail + 1; out := out || E'\nFAIL squatter not cleared'; end if;
+  -- two-phase admin createUser: insert without flag, then server writes app_metadata
+  insert into auth.users(id, instance_id, aud, role, email, raw_app_meta_data, created_at, updated_at)
+  values (x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'twophase@student.phaodaicokhi.invalid', '{"provider":"email"}', now(), now());
+  update auth.users set email_confirmed_at = now(), raw_app_meta_data = raw_app_meta_data || '{"pdk_flow":"student-signup","pdk_username":"test_two","pdk_name":"TEST Hai pha"}' where id = x;
+  select count(*) into n from public.profiles where id = x and role = 'student' and username = 'test_two';
+  if n = 1 then pass := pass + 1; out := out || E'\nPASS server flag written after insert promotes to student (GoTrue two-phase)'; else fail := fail + 1; out := out || E'\nFAIL two-phase promotion'; end if;
+  if not public.svc_clear_student_squatter('twophase@student.phaodaicokhi.invalid') then pass := pass + 1; out := out || E'\nPASS real student account is never cleared as squatter'; else fail := fail + 1; out := out || E'\nFAIL real account cleared'; end if;
+  delete from auth.users where id = x;
 
   insert into auth.users(id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values
    (s1, '00000000-0000-0000-0000-000000000000','authenticated','authenticated','test_s1@student.phaodaicokhi.invalid', '{"pdk_flow":"student-signup","pdk_username":"test_s1","pdk_name":"TEST Học sinh 1","pdk_class":"9A"}', '{}', now(), now()),

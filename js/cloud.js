@@ -70,7 +70,7 @@
       this.available=!!(globalThis.supabase&&typeof globalThis.supabase.createClient==='function'&&O.SUPABASE_URL&&O.SUPABASE_KEY);
       if(!this.available){this.setStatus('offline-build');return {mode:'guest',offlineBuild:true};}
       this.client=globalThis.supabase.createClient(O.SUPABASE_URL,O.SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'pdk-auth',flowType:'pkce'}});
-      this.client.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')this.recoveryMode=true;if(ev==='SIGNED_OUT'&&this.user&&!this.loggingOut){this.wipePrivate(this.user.id);location.replace(location.pathname);}});
+      this.client.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')this.recoveryMode=true;if(ev==='SIGNED_OUT'&&this.user&&!this.loggingOut){T.noPersist=true;this.wipePrivate(this.user.id);location.replace(location.pathname);}});
       let session=null;
       try{session=(await timeout(this.client.auth.getSession(),8000)).data.session;}catch(_){session=null;}
       if(!session){this.setStatus('guest');return {mode:SS.get('pdk-guest')?'guest':'portal'};}
@@ -129,6 +129,7 @@
     async logout(){
       this.loggingOut=true;try{if(this.isStudent())await timeout(this.flush(),8000).catch(()=>{});}catch(_){}
       const id=this.uid();try{await this.client?.auth.signOut({scope:'local'});}catch(_){}
+      /* block the game's final autosave on unload from re-creating the wiped keys */T.noPersist=true;
       if(id)this.wipePrivate(id);SS.del('pdk-guest');location.replace(location.pathname);},
     /* remove every local key that belongs to this account (shared computers) */
     wipePrivate(id){for(const k of LS.keys())if(k.endsWith('::'+id))LS.del(k);LS.del('pdk-auth');},

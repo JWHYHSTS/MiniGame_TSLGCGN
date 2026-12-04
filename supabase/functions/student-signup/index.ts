@@ -1,7 +1,8 @@
 // student-signup — creates a STUDENT account from username + password (no email, no approval).
 // Runs with the service role (auto-injected by Supabase; never shipped to the browser).
-// The DB trigger private.handle_new_user only accepts the reserved student namespace when
-// app_metadata.pdk_flow = 'student-signup', which end users cannot set themselves.
+// A row in the reserved student namespace only becomes a STUDENT when the server-only flag
+// app_metadata.pdk_flow = 'student-signup' is written (DB triggers handle_new_user /
+// handle_student_flag). End users can never write app_metadata.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders, json, sha256Hex } from "../_shared/cors.ts";
 
@@ -59,6 +60,10 @@ Deno.serve(async (req) => {
 
   const { data: existing } = await admin.from("profiles").select("id").eq("username", v.username).maybeSingle();
   if (existing) return json(req, { error: "username_taken" }, 409);
+
+  // A public sign-up into the student namespace can never be confirmed or sign in; remove such a
+  // placeholder so nobody can reserve a username (server-flagged accounts are never touched).
+  await admin.rpc("svc_clear_student_squatter", { p_email: `${v.username}@${DOMAIN}` });
 
   const { error } = await admin.auth.admin.createUser({
     email: `${v.username}@${DOMAIN}`,

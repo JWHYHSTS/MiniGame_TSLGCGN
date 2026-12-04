@@ -13,7 +13,7 @@
       d.totals={...f.totals,...d.totals};return {...f,...d};
     }catch(_){return fresh();}
   }
-  const save=d=>{const ok=safeWrite(T.ns(T.CONFIG.SAVE_KEY),JSON.stringify(d));try{T.Storage.onSave?.(d);}catch(_){}return ok;};
+  const save=d=>{if(T.noPersist)return true;const ok=safeWrite(T.ns(T.CONFIG.SAVE_KEY),JSON.stringify(d));try{T.Storage.onSave?.(d);}catch(_){}return ok;};
   const reset=()=>{const d=fresh();save(d);return d;};
   function record(d,r){
     const old=d.maps[r.map]||{};

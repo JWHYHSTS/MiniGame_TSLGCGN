@@ -28,7 +28,7 @@
   function migrate(save){const d=fresh();const t=save?.totals;if(t&&(t.attempts>0||Object.keys(save.maps||{}).length)){d.legacy={fromVersion:'3.1.0',migratedAt:nowISO(),correct:t.correct||0,attempts:t.attempts||0,score:t.score||0,seconds:t.seconds||0,maps:Object.fromEntries(Object.entries(save.maps||{}).map(([k,m])=>[k,{stars:m.stars,accuracy:m.accuracy,plays:m.plays}]))};}return d;}
   class Learning{
     constructor(save){this.saveRef=save;let parsed=null;try{parsed=sane(JSON.parse(read(T.ns(KEY))));}catch(_){parsed=null;}this.corrupt=!parsed&&read(T.ns(KEY))!==null;this.d=parsed||migrate(save);if(!parsed)this.persist();this.live={};}
-    persist(){if(this.d.items.length>MAX_ITEMS)this.d.items=this.d.items.slice(-MAX_ITEMS);const ok=write(T.ns(KEY),JSON.stringify(this.d));try{Learning.onPersist?.(this);}catch(_){}return ok;}
+    persist(){if(T.noPersist)return true;if(this.d.items.length>MAX_ITEMS)this.d.items=this.d.items.slice(-MAX_ITEMS);const ok=write(T.ns(KEY),JSON.stringify(this.d));try{Learning.onPersist?.(this);}catch(_){}return ok;}
     /* v5 cloud sync: every change bumps .v; the sync queue sends records whose v > sv (synced version). */
     touch(o){if(o)o.v=(o.v||0)+1;return o;}
     get data(){return this.d;}

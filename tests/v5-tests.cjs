@@ -40,6 +40,7 @@ test('Error messages are friendly and never echo raw server text',()=>{const f=T
   assert.doesNotMatch(f({message:'duplicate key value violates unique constraint "profiles_username_key"'}).message,/profiles_username_key/);});
 test('Logout wipe removes only the leaving account\'s keys',()=>{reset();store['a::U1']='1';store['b::U1']='1';store['a::U2']='2';store['mechanical-fortress-v3']='guest';T.Cloud.wipePrivate('U1');
   assert.equal(store['a::U1'],undefined);assert.equal(store['b::U1'],undefined);assert.equal(store['a::U2'],'2');assert.equal(store['mechanical-fortress-v3'],'guest');});
+test('After logout starts, autosaves cannot re-create the wiped keys',()=>{reset();T.Account={ns:'Z'};T.noPersist=true;T.Storage.save(T.Storage.fresh());const L=new T.Learning(T.Storage.load());L.start('quick');assert.equal(Object.keys(store).filter(k=>k.endsWith('::Z')).length,0);T.noPersist=false;});
 test('CSV export: BOM, quoting and formula-injection guard',()=>{const s=X.csv(['Tên','Ghi chú'],[['=HYPERLINK("x")','a,b'],['+1','@cmd'],['-2',3]]);assert(s.startsWith('﻿'));assert(s.includes(`"'=HYPERLINK(""x"")"`));assert(s.includes('"a,b"'));assert(s.includes("'+1"));assert(s.includes("'@cmd"));assert(s.includes("'-2,3"));});
 (async()=>{
   const blob=X.xlsx('Ket qua',['A','B'],[['=1+1',2],['Tiếng Việt',true]]);const buf=Buffer.from(await blob.arrayBuffer());
