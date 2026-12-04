@@ -6,11 +6,14 @@ Cập nhật: 04/12/2026.
 |---|---|---|
 | **LOCAL READY** | ✅ Đạt | `npm test` 721/721; kiểm thử giao diện headless 0 lỗi JS, 0 tràn ngang; build `dist/` sạch |
 | **DEPLOYMENT READY** | ✅ Đạt | Vercel Preview build OK (supabase-js 2.120.0 tự host); kiểm thử đầu-cuối trên Preview với Supabase thật (xem QA_REPORT V5-4); RLS 52/52; advisors đã rà |
-| **PRODUCTION VERIFIED** | ⏳ Xem mục "Production" bên dưới | Chỉ đánh dấu đạt sau khi đã kiểm tra trên domain production, không dựa vào việc push |
+| **PRODUCTION VERIFIED** | ✅ Đạt (phần công khai) · ⏳ luồng tài khoản thật chờ admin + SMTP | Đã kiểm tra trực tiếp trên domain production sau khi merge PR #2 (xem dưới) |
 
 ## Production
 - Domain: https://minigame-tslgcgn-phao-dai-co-khi.vercel.app (nhánh `main`).
-- Trạng thái kiểm tra production được ghi trong báo cáo bàn giao cuối cùng.
+- Deployment `716e945` (merge PR #2) — READY, target production.
+- Đã kiểm tra trên domain production (04/12/2026): phiên bản 5.0.0; supabase-js tự host tải được; cổng tài khoản hiển thị; chế độ khách vào menu; nút giáo viên không còn ô mật khẩu mà yêu cầu tài khoản được duyệt; `dashboard.html` chặn khi chưa đăng nhập; header CSP/HSTS/X-Frame-Options/nosniff/Referrer/Permissions có mặt; Edge Function `student-signup` phản hồi và kiểm tra dữ liệu (400 khi sai) với CORS đúng; database đọc được 228 câu và **chặn** cột đáp án (42501).
+- **Không tạo tài khoản thử nghiệm trên production.** Các luồng có tài khoản (đăng ký, lớp, nhiệm vụ, đồng bộ, khôi phục mật khẩu, khóa) đã kiểm thử đầu-cuối trên Preview dùng **cùng** backend Supabase và cùng mã nguồn (QA_REPORT V5-4).
+- Còn chờ người vận hành: Site URL/Redirect URLs, SMTP, tạo admin đầu tiên — sau đó nên tự thử một vòng giáo viên/học sinh thật.
 
 ## Đã hoàn thành
 - Backend Supabase: 9 migration, RLS mọi bảng, 30+ RPC, 2 Edge Function, seed 228 câu, bộ test RLS.
