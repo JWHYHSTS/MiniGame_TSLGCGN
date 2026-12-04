@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-04T11:29:51.504Z",
+  "browser": "Chrome 158.0.8127.88",
+  "sizes": [
+    {
+      "size": "1920x1080",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.02,
+          "slotsInside": true,
+          "canvasW": 1366,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.014,
+          "slotsInside": true,
+          "canvasW": 1188,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.015,
+          "slotsInside": true,
+          "canvasW": 1373,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "1366x768",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.03,
+          "slotsInside": true,
+          "canvasW": 814,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.025,
+          "slotsInside": true,
+          "canvasW": 845,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.03,
+          "slotsInside": true,
+          "canvasW": 818,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "1280x720",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.032,
+          "slotsInside": true,
+          "canvasW": 729,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.029,
+          "slotsInside": true,
+          "canvasW": 792,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.028,
+          "slotsInside": true,
+          "canvasW": 733,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "1024x768",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.03,
+          "slotsInside": true,
+          "canvasW": 814,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7777,
+          "slotMaxErrPx": 0.039,
+          "slotsInside": true,
+          "canvasW": 761,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.03,
+          "slotsInside": true,
+          "canvasW": 818,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "768x1024",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.033,
+          "slotsInside": true,
+          "canvasW": 764,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.052,
+          "slotsInside": true,
+          "canvasW": 471,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.021,
+          "slotsInside": true,
+          "canvasW": 768,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "844x390",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.057,
+          "slotsInside": true,
+          "canvasW": 405,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.048,
+          "slotsInside": true,
+          "canvasW": 429,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.062,
+          "slotsInside": true,
+          "canvasW": 407,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "390x844",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7779,
+          "slotMaxErrPx": 0.069,
+          "slotsInside": true,
+          "canvasW": 388,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.114,
+          "slotsInside": true,
+          "canvasW": 199,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.057,
+          "slotsInside": true,
+          "canvasW": 390,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "size": "360x800",
+      "checks": {
+        "menuNoOverflow": true,
+        "menuButtonsVisible": true,
+        "worldNoOverflow": true,
+        "battle": {
+          "canvasInBoard": true,
+          "ratio": 1.7777,
+          "slotMaxErrPx": 0.069,
+          "slotsInside": true,
+          "canvasW": 358,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "battleNoOverflow": true,
+        "clickBuild": true,
+        "dialogFits": true,
+        "dialogNoOverflow": true,
+        "combatPausedDuringQuestion": true,
+        "afterResize": {
+          "canvasInBoard": true,
+          "ratio": 1.7776,
+          "slotMaxErrPx": 0.164,
+          "slotsInside": true,
+          "canvasW": 162,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "afterRestore": {
+          "canvasInBoard": true,
+          "ratio": 1.7778,
+          "slotMaxErrPx": 0.056,
+          "slotsInside": true,
+          "canvasW": 360,
+          "hudDockNoOverlap": true,
+          "base": true
+        },
+        "profileNoOverflow": true,
+        "practiceNoOverflow": true,
+        "teacherNoOverflow": true
+      },
+      "consoleErrors": []
+    }
+  ],
+  "interaction": [
+    {
+      "name": "Kéo thả tháp bằng chuột vào ô 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Bàn phím: phím 2 chọn tháp, Enter trên ô 8 để xây",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phím Q mở bản vẽ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Giải đúng bằng chạm/bấm trực tiếp lên cạnh",
+      "ok": true,
+      "detail": "identify-side"
+    },
+    {
+      "name": "Chiến đấu dừng khi bản vẽ mở",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phím W bắt đầu wave",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Esc mở menu tạm dừng",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tạm dừng đóng băng chiến đấu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tải lại trang giữa wave: có nút TIẾP TỤC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tiếp tục khôi phục tháp và điểm, không cộng lặp",
+      "ok": true,
+      "detail": "score 105"
+    },
+    {
+      "name": "Lượt học tập không bị nhân đôi sau khi tải lại",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Hoàn thành toàn bộ 10 wave khu 1 trên trình duyệt → màn kết quả",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Khu 2 được mở khóa và hồ sơ ghi 10 câu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localStorage bị chặn: game vẫn mở, báo lưu tạm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localStorage bị chặn: vẫn chơi được trận",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Chế độ giảm chuyển động + trình chiếu áp dụng",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

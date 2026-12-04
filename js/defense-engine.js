@@ -50,7 +50,7 @@ function Engine(map,saved){
     const e={id:uid(),type,def,x:p0.x,y:p0.y,pathIndex:0,hp,maxHp:hp,shield:0,maxShield:0,armor,
       speed:def.speed*(1+(state.mapId-1)*.018)*(spec.speedMult||1),slowUntil:0,slowFactor:1,dead:false,flash:0,size:def.size||(def.boss?84:38),blockedBy:null,attackCooldown:0,attackMult:1,bossStage:0};
     if(def.boss&&type==='m3_boss'){e.shield=e.maxShield=Math.round(240*scale)}
-    state.enemies.push(e);return e;
+    state.enemies.push(e);hooks.onFx?.({kind:'spawn',enemy:e});return e;
   }
 
   function selectShop(){/* chỉ xây bằng kéo-thả */}
@@ -62,7 +62,7 @@ function Engine(map,saved){
     if(state.energy<def.cost){hooks.onToast?.('Không đủ ⚡ Năng lượng');return false}
     state.energy-=def.cost;state.towersBuilt++;
     const tower={id:uid(),type:def.id,def,x:best.x,y:best.y,spotIndex:best.i,level:1,branch:null,cooldown:0,kills:0,spawnCooldown:0};state.towers.push(tower);
-    state.selectedTower=tower;state.selectedEnemy=null;state.dragPreview=null;spawnParticle(tower.x,tower.y,tower.def.color,24);floatText(tower.x,tower.y-48,'ĐÃ XÂY!','#baffef');T.routeAudio?.sfx('click');hooks.onEnemySelected?.(null);hooks.onTowerSelected?.(tower);emitState();return true;
+    hooks.onFx?.({kind:'build',tower});state.selectedTower=tower;state.selectedEnemy=null;state.dragPreview=null;spawnParticle(tower.x,tower.y,tower.def.color,24);floatText(tower.x,tower.y-48,'ĐÃ XÂY!','#baffef');T.routeAudio?.sfx('click');hooks.onEnemySelected?.(null);hooks.onTowerSelected?.(tower);emitState();return true;
   }
   function clientToCanvas(clientX,clientY){const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/canvas.width,r.height/canvas.height),rw=canvas.width*scale,rh=canvas.height*scale,ox=(r.width-rw)/2,oy=(r.height-rh)/2,lx=clientX-r.left-ox,ly=clientY-r.top-oy;if(lx<0||ly<0||lx>rw||ly>rh)return null;return{x:lx/scale,y:ly/scale}}
   function previewDraggedTower(type,clientX,clientY){if(!state||state.ended)return null;const p=clientToCanvas(clientX,clientY);if(!p){state.dragPreview=null;draw();return null}const def=D.TOWERS[type],spot=nearestOpenSpot(p.x,p.y),unlocked=state.teacherMode||state.allowedTowers.includes(type),affordable=!!def&&state.energy>=def.cost;state.dragPreview={type,pointerX:p.x,pointerY:p.y,spotIndex:spot?.i??-1,x:spot?.x??p.x,y:spot?.y??p.y,valid:!!spot&&affordable&&unlocked,affordable,unlocked};draw();return state.dragPreview}
@@ -87,10 +87,10 @@ function Engine(map,saved){
     if(t.type==='barracks'){
       const st=towerStats(t);state.soldiers.filter(s=>!s.dead&&s.towerId===t.id).forEach(s=>{const ratio=s.hp/s.maxHp;s.level=t.level;s.maxHp=st.soldierHp;s.hp=Math.max(1,st.soldierHp*ratio);s.damage=st.soldierDamage;s.attackRate=st.soldierRate});
     }
-    spawnParticle(t.x,t.y,t.def.color,36);floatText(t.x,t.y-52,t.branch?`MỞ NHÁNH: ${branchName(t)}`:`NÂNG CẤP ${t.level}!`,'#fff3a4');T.routeAudio?.sfx('correct');hooks.onTowerSelected?.(t);emitState();return true;
+    hooks.onFx?.({kind:'upgrade',tower:t});spawnParticle(t.x,t.y,t.def.color,36);floatText(t.x,t.y-52,t.branch?`MỞ NHÁNH: ${branchName(t)}`:`NÂNG CẤP ${t.level}!`,'#fff3a4');T.routeAudio?.sfx('correct');hooks.onTowerSelected?.(t);emitState();return true;
   }
   function branchName(t){return (D.TOWER_BRANCHES?.[t.type]||[]).find(b=>b.id===t.branch)?.name||''}
-  function sellSelected(){const t=state?.selectedTower;if(!t||state.ended||state.paused)return false;const invested=t.def.cost+[...Array(t.level-1)].reduce((sum,_,i)=>sum+upgradeCost(t.def,i+1),0),refund=Math.round(invested*.75);state.energy+=refund;state.soldiers.filter(s=>s.towerId===t.id).forEach(s=>releaseSoldier(s,true));state.towers=state.towers.filter(x=>x!==t);state.selectedTower=null;hooks.onTowerSelected?.(null);emitState();return true}
+  function sellSelected(){const t=state?.selectedTower;if(!t||state.ended||state.paused)return false;const invested=t.def.cost+[...Array(t.level-1)].reduce((sum,_,i)=>sum+upgradeCost(t.def,i+1),0),refund=Math.round(invested*.75);hooks.onFx?.({kind:'sell',tower:t,refund});state.energy+=refund;state.soldiers.filter(s=>s.towerId===t.id).forEach(s=>releaseSoldier(s,true));state.towers=state.towers.filter(x=>x!==t);state.selectedTower=null;hooks.onTowerSelected?.(null);emitState();return true}
 
   function towerStats(t){
     const branch=(D.TOWER_BRANCHES?.[t.type]||[]).find(b=>b.id===t.branch),mods=branch?.mods||{};
@@ -105,18 +105,18 @@ function Engine(map,saved){
     if(state.spawning){state.spawnTimer-=dt;if(state.spawnTimer<=0){const type=state.spawnQueue.shift();if(type)spawnEnemy(type);const mult=state.waveSpec?.spawnMult||1;state.spawnTimer=Math.max(.27,Math.max(.34,.98-state.wave*.055)*mult);if(!state.spawnQueue.length)state.spawning=false}}
     updateBarracks(dt);updateSoldiers(dt);updateEnemies(dt);if(state.ended)return;updateTowers(dt);updateProjectiles(dt);updateParticles(dt);
     state.enemies=state.enemies.filter(e=>!e.dead);state.soldiers=state.soldiers.filter(s=>!s.dead);state.projectiles=state.projectiles.filter(p=>!p.dead);state.particles=state.particles.filter(p=>p.life>0);
-    if(state.mode==='fighting'&&state.waveActive&&!state.spawning&&state.enemies.length===0){state.waveActive=false;state.mode='clear';state.energy+=25;state.lastEvent='Wave '+state.wave+' hoàn tất. +25 năng lượng.';hooks.onWaveReady?.(state.wave+1,getWavePreview(state.wave+1))}
+    if(state.mode==='fighting'&&state.waveActive&&!state.spawning&&state.enemies.length===0){state.waveActive=false;state.mode='clear';state.energy+=25;state.lastEvent='Wave '+state.wave+' hoàn tất. +25 năng lượng.';hooks.onFx?.({kind:'clear',wave:state.wave});hooks.onWaveReady?.(state.wave+1,getWavePreview(state.wave+1))}
   }
 
   function closestPointOnPath(x,y){let best={x:state.path[0].x,y:state.path[0].y,dist:Infinity,dx:1,dy:0};for(let i=0;i<state.path.length-1;i++){const a=state.path[i],b=state.path[i+1],vx=b.x-a.x,vy=b.y-a.y,len2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((x-a.x)*vx+(y-a.y)*vy)/len2)),px=a.x+t*vx,py=a.y+t*vy,d=Math.hypot(x-px,y-py);if(d<best.dist){const len=Math.sqrt(len2);best={x:px,y:py,dist:d,dx:vx/len,dy:vy/len}}}return best}
   function updateBarracks(dt){for(const t of state.towers){if(t.type!=='barracks')continue;t.spawnCooldown-=dt;const st=towerStats(t),alive=state.soldiers.filter(s=>!s.dead&&s.towerId===t.id).length;if(alive>=st.maxSoldiers||t.spawnCooldown>0)continue;spawnSoldier(t,alive,st);t.spawnCooldown=(alive+1<st.maxSoldiers)?1.25:st.respawn}}
-  function spawnSoldier(t,index,st){const cp=closestPointOnPath(t.x,t.y),perpX=-cp.dy,perpY=cp.dx,offset=(index-(st.maxSoldiers-1)/2)*24,homeX=cp.x+perpX*offset,homeY=cp.y+perpY*offset;const s={id:uid(),towerId:t.id,level:t.level,x:homeX,y:homeY,homeX,homeY,hp:st.soldierHp,maxHp:st.soldierHp,damage:st.soldierDamage,attackRate:st.soldierRate,attackCooldown:.2,enemyId:null,dead:false};state.soldiers.push(s);spawnParticle(homeX,homeY,'#9af5ff',12);floatText(homeX,homeY-32,'ROBOT GÁC XUẤT KÍCH','#baf9ff')}
+  function spawnSoldier(t,index,st){const cp=closestPointOnPath(t.x,t.y),perpX=-cp.dy,perpY=cp.dx,offset=(index-(st.maxSoldiers-1)/2)*24,homeX=cp.x+perpX*offset,homeY=cp.y+perpY*offset;const s={id:uid(),towerId:t.id,level:t.level,x:homeX,y:homeY,homeX,homeY,hp:st.soldierHp,maxHp:st.soldierHp,damage:st.soldierDamage,attackRate:st.soldierRate,attackCooldown:.2,enemyId:null,dead:false};state.soldiers.push(s);hooks.onFx?.({kind:'soldier',soldier:s});spawnParticle(homeX,homeY,'#9af5ff',12);floatText(homeX,homeY-32,'ROBOT GÁC XUẤT KÍCH','#baf9ff')}
   function updateSoldiers(dt){
     for(const s of state.soldiers){if(s.dead)continue;s.attackCooldown-=dt;let e=s.enemyId?state.enemies.find(x=>x.id===s.enemyId&&!x.dead):null;
       if(!e){s.enemyId=null;const candidates=state.enemies.filter(x=>!x.dead&&!x.blockedBy&&Math.hypot(x.x-s.homeX,x.y-s.homeY)<=62);candidates.sort((a,b)=>b.pathIndex-a.pathIndex);e=candidates[0]||null;if(e){s.enemyId=e.id;e.blockedBy=s.id;e.attackCooldown=.35}}
       if(!e){s.x+=(s.homeX-s.x)*Math.min(1,dt*7);s.y+=(s.homeY-s.y)*Math.min(1,dt*7);continue}
       e.blockedBy=s.id;const dist=Math.hypot(e.x-s.x,e.y-s.y);if(dist>34){s.x+=(e.x-s.x)/dist*Math.min(dist-30,80*dt);s.y+=(e.y-s.y)/dist*Math.min(dist-30,80*dt)}
-      if(s.attackCooldown<=0){s.attackCooldown=s.attackRate;const dealt=applyDamage(e,s.damage,0);e.flash=.08;spawnParticle(e.x,e.y,'#dffaff',3);if(hooks.showDamage?.())floatText(e.x,e.y-26,`-${Math.round(dealt)}`,'#dffaff');maybeTriggerBossSkill(e);if(e.hp<=0)killEnemy(e,null)}
+      if(s.attackCooldown<=0){s.attackCooldown=s.attackRate;s.swing=.22;hooks.onFx?.({kind:'melee',soldier:s,enemy:e});const dealt=applyDamage(e,s.damage,0);e.flash=.08;spawnParticle(e.x,e.y,'#dffaff',3);if(hooks.showDamage?.())floatText(e.x,e.y-26,`-${Math.round(dealt)}`,'#dffaff');maybeTriggerBossSkill(e);if(e.hp<=0)killEnemy(e,null)}
       e.attackCooldown=(e.attackCooldown||0)-dt;if(e.attackCooldown<=0&&!e.dead){e.attackCooldown=e.def.attackRate||1;s.hp-=(e.def.attack||10)*(e.attackMult||1);spawnParticle(s.x,s.y,'#ff8291',4);if(hooks.showDamage?.())floatText(s.x,s.y-24,`-${Math.round((e.def.attack||10)*(e.attackMult||1))}`,'#ff9aa5');if(s.hp<=0){releaseSoldier(s,false);floatText(s.x,s.y-30,'ROBOT GÁC BỊ HẠ','#ff9aa5')}}
     }
   }
@@ -141,20 +141,20 @@ function Engine(map,saved){
       else if(e.bossStage===1&&ratio<=.30){e.bossStage=2;spawnEnemy(state.map.enemies[1]);spawnEnemy(state.map.enemies[1]);spawnEnemy(state.map.enemies[0]);e.speed*=1.20;bossSkillEvent(e,'GIAI ĐOẠN CUỐI!','Titan gọi cận vệ và tăng tốc lần nữa.','#ff6fba')}
     }
   }
-  function reachBase(e){if(e.dead)return;e.dead=true;if(e.blockedBy){const s=state.soldiers.find(x=>x.id===e.blockedBy);if(s)s.enemyId=null}if(state.selectedEnemy===e){state.selectedEnemy=null;hooks.onEnemySelected?.(null)}const dmg=e.def.baseDamage||(e.def.boss?10:1);if(state.invincible){floatText(state.basePos.x-20,state.basePos.y-70,'BẤT TỬ 🛡️','#8fffc8');return}state.baseHp=Math.max(0,state.baseHp-dmg);hooks.onShake?.();floatText(state.basePos.x-20,state.basePos.y-70,`-${dmg} ⚙`,'#ff6978');emitState();if(state.baseHp<=0)finish(false)}
+  function reachBase(e){if(e.dead)return;e.dead=true;if(e.blockedBy){const s=state.soldiers.find(x=>x.id===e.blockedBy);if(s)s.enemyId=null}if(state.selectedEnemy===e){state.selectedEnemy=null;hooks.onEnemySelected?.(null)}const dmg=e.def.baseDamage||(e.def.boss?10:1);if(state.invincible){floatText(state.basePos.x-20,state.basePos.y-70,'BẤT TỬ 🛡️','#8fffc8');return}state.baseHp=Math.max(0,state.baseHp-dmg);hooks.onFx?.({kind:'base',enemy:e,dmg});hooks.onShake?.();floatText(state.basePos.x-20,state.basePos.y-70,`-${dmg} ⚙`,'#ff6978');emitState();if(state.baseHp<=0)finish(false)}
 
   function updateTowers(dt){
     for(const t of state.towers){if(t.type==='barracks')continue;t.cooldown-=dt;if(t.cooldown>0)continue;const st=towerStats(t);const targets=state.enemies.filter(e=>!e.dead&&Math.hypot(e.x-t.x,e.y-t.y)<=st.range).sort((a,b)=>b.pathIndex-a.pathIndex||distanceToNext(a)-distanceToNext(b));const target=targets[0];if(!target)continue;const boost=state.elapsed<state.boostUntil?1.25:1,comboBoost=state.elapsed<state.comboBuffUntil?1.15:1;t.cooldown=st.rate/(boost*comboBoost);
-      if(t.type==='tesla'){hitEnemy(target,st.damage*boost*comboBoost,t,0,0,st.armorPierce);targets.slice(1,st.chain).forEach((e,idx)=>hitEnemy(e,st.damage*boost*comboBoost*(.72-idx*.08),t,0,0,st.armorPierce));spawnParticle(target.x,target.y,t.def.color,10);T.routeAudio?.sfx('shot')}
-      else state.projectiles.push({x:t.x,y:t.y,target,damage:st.damage*boost*comboBoost,speed:t.def.projectileSpeed,color:t.def.color,tower:t,slow:st.slow,slowTime:st.slowTime,armorPierce:st.armorPierce||0,dead:false});
+      if(t.type==='tesla'){hooks.onFx?.({kind:'tesla',tower:t,targets:targets.slice(0,st.chain)});hitEnemy(target,st.damage*boost*comboBoost,t,0,0,st.armorPierce);targets.slice(1,st.chain).forEach((e,idx)=>hitEnemy(e,st.damage*boost*comboBoost*(.72-idx*.08),t,0,0,st.armorPierce));spawnParticle(target.x,target.y,t.def.color,10);T.routeAudio?.sfx('shot')}
+      else{hooks.onFx?.({kind:'fire',tower:t,target});state.projectiles.push({x:t.x,y:t.y,target,damage:st.damage*boost*comboBoost,speed:t.def.projectileSpeed,color:t.def.color,tower:t,slow:st.slow,slowTime:st.slowTime,armorPierce:st.armorPierce||0,dead:false});}
     }
   }
   function distanceToNext(e){const n=state.path[e.pathIndex+1];return n?Math.hypot(n.x-e.x,n.y-e.y):0}
   function updateProjectiles(dt){for(const p of state.projectiles){if(p.dead)continue;if(!p.target||p.target.dead){p.dead=true;continue}const dx=p.target.x-p.x,dy=p.target.y-p.y,dist=Math.hypot(dx,dy),step=p.speed*dt;if(dist<step+8){hitEnemy(p.target,p.damage,p.tower,p.slow,p.slowTime,p.armorPierce);p.dead=true;T.routeAudio?.sfx('shot');continue}p.x+=dx/dist*step;p.y+=dy/dist*step}}
   function applyDamage(e,raw,armorPierce=0){const armor=Math.max(0,(e.armor||0)*(1-Math.max(0,Math.min(.9,armorPierce)))),dmg=Math.max(1,raw-armor);let left=dmg;if(e.shield>0){const blocked=Math.min(e.shield,left);e.shield-=blocked;left-=blocked}if(left>0)e.hp-=left;return dmg}
-  function hitEnemy(e,raw,tower,slow,slowTime,armorPierce=0){if(e.dead)return;const dmg=applyDamage(e,raw,armorPierce);e.flash=.08;if(slow){e.slowFactor=Math.max(.28,1-slow);e.slowUntil=state.elapsed+(slowTime||1)}if(T.routeAudio&&Math.random()<.28)T.routeAudio.sfx('hit');if(hooks.showDamage?.())floatText(e.x,e.y-28,`-${Math.round(dmg)}`,'#fff');maybeTriggerBossSkill(e);if(e.hp<=0)killEnemy(e,tower)}
+  function hitEnemy(e,raw,tower,slow,slowTime,armorPierce=0){if(e.dead)return;const dmg=applyDamage(e,raw,armorPierce);e.flash=.08;hooks.onFx?.({kind:'hit',enemy:e,tower,dmg,slow:!!slow});if(slow){e.slowFactor=Math.max(.28,1-slow);e.slowUntil=state.elapsed+(slowTime||1)}if(T.routeAudio&&Math.random()<.28)T.routeAudio.sfx('hit');if(hooks.showDamage?.())floatText(e.x,e.y-28,`-${Math.round(dmg)}`,'#fff');maybeTriggerBossSkill(e);if(e.hp<=0)killEnemy(e,tower)}
   function killEnemy(e,tower){
-    if(e.dead)return;e.dead=true;if(e.blockedBy){const s=state.soldiers.find(x=>x.id===e.blockedBy);if(s)s.enemyId=null;e.blockedBy=null}if(state.selectedEnemy===e){state.selectedEnemy=null;hooks.onEnemySelected?.(null)}if(tower)tower.kills++;state.kills++;state.battleCoins+=e.def.reward;
+    if(e.dead)return;e.dead=true;if(e.blockedBy){const s=state.soldiers.find(x=>x.id===e.blockedBy);if(s)s.enemyId=null;e.blockedBy=null}if(state.selectedEnemy===e){state.selectedEnemy=null;hooks.onEnemySelected?.(null)}if(tower)tower.kills++;state.kills++;hooks.onFx?.({kind:'kill',enemy:e,tower});state.battleCoins+=e.def.reward;
     const energyGain=state.waveKillEnergy===3?3:15;state.energy+=energyGain;state.waveGold+=energyGain;state.score+=Math.round(30+e.maxHp*.3);spawnParticle(e.x,e.y,e.def.boss?'#ffca67':'#74ddff',e.def.boss?34:10);if(e.def.boss)hooks.onShake?.();floatText(e.x,e.y-(e.def.boss?56:48),`+${energyGain} ⚡`,e.def.boss?'#ffd66e':'#82e9ff');hooks.onEnergyChanged?.(state.energy,energyGain,'enemy-killed');
     const energyEl=typeof document==='object'?document.getElementById('combat-gold'):null;if(energyEl)energyEl.textContent=Math.floor(state.energy);emitState();
   }
@@ -176,7 +176,7 @@ function Engine(map,saved){
   
 
   function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
-  function draw(){if(!ctx)return;if(!state){ctx.clearRect(0,0,canvas.width,canvas.height);return}drawBackground();drawPath();drawSpots();drawBase();drawTowers();drawSoldiers();drawEnemies();drawProjectiles();drawParticles();drawOverlay()}
+  function draw(){if(hooks.render){hooks.render();return}if(!ctx)return;if(!state){ctx.clearRect(0,0,canvas.width,canvas.height);return}drawBackground();drawPath();drawSpots();drawBase();drawTowers();drawSoldiers();drawEnemies();drawProjectiles();drawParticles();drawOverlay()}
   function drawBackground(){const bg=images[state.map.background];if(bg?.complete&&bg.naturalWidth!==0)ctx.drawImage(bg,0,0,1280,720);else{ctx.fillStyle='#0b2032';ctx.fillRect(0,0,1280,720)}const time=reducedMotion?0:state.elapsed||0,rg=ctx.createRadialGradient(640+Math.sin(time*.15)*120,250,0,640,250,620);rg.addColorStop(0,'rgba(90,220,255,.075)');rg.addColorStop(1,'rgba(0,0,0,.10)');ctx.fillStyle=rg;ctx.fillRect(0,0,1280,720);for(let i=0;i<28;i++){const x=(i*173+state.mapId*61+time*(5+i%4))%1340-30,y=(i*97+state.mapId*31+Math.sin(time*.5+i)*12)%720;ctx.globalAlpha=.08+(i%5)*.018;ctx.fillStyle=i%3?'#e1faff':'#80eaff';ctx.beginPath();ctx.arc(x,y,1.4+(i%3),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
   function tracePath(){ctx.beginPath();state.path.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y))}
   function drawPath(){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowBlur=30;ctx.shadowColor=state.map.accent+'66';ctx.strokeStyle='rgba(0,5,20,.82)';ctx.lineWidth=94;tracePath();ctx.stroke();ctx.shadowBlur=18;ctx.strokeStyle=state.map.accent+'88';ctx.lineWidth=68;tracePath();ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='rgba(8,22,48,.96)';ctx.lineWidth=58;tracePath();ctx.stroke();ctx.strokeStyle='rgba(184,246,255,.42)';ctx.lineWidth=3;ctx.setLineDash([5,21]);ctx.lineDashOffset=reducedMotion?0:-(state.elapsed||0)*38;tracePath();ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle='rgba(119,129,255,.22)';ctx.lineWidth=16;tracePath();ctx.stroke();ctx.restore()}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#12232c">
-  <meta name="description" content="Pháo đài Cơ Khí: game thủ thành và luyện tỉ số lượng giác Toán 9. Đặt tháp dọc đường, robot gác chặn địch, sáu khu và Titan Bánh Răng.">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="Pháo đài Cơ Khí: game thủ thành và luyện tỉ số lượng giác Toán 9. Đặt tháp dọc đường, giải bản vẽ, luyện tập có gợi ý, hồ sơ học tập và trung tâm giáo viên.">
   <title>Pháo đài Cơ Khí · Trigonometry Defense</title>
   <link rel="icon" href="assets/icons/gear.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/fortress.css">
   <link rel="stylesheet" href="css/route.css">
+  <link rel="stylesheet" href="css/theme.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/math-engine.js"></script>
   <script defer src="js/triangle.js"></script>
@@ -29,8 +30,15 @@
   <script defer src="js/route-data.js"></script>
   <script defer src="js/defense-engine.js"></script>
   <script defer src="js/defense-renderer.js"></script>
+  <script defer src="js/sprites.js"></script>
+  <script defer src="js/battle-renderer.js"></script>
   <script defer src="js/achievements.js"></script>
+  <script defer src="js/learning.js"></script>
+  <script defer src="js/hints.js"></script>
+  <script defer src="js/blueprint.js"></script>
   <script defer src="js/game.js"></script>
+  <script defer src="js/practice.js"></script>
+  <script defer src="js/tutorial.js"></script>
   <script defer src="js/teacher.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -40,7 +48,7 @@
   <main id="app"></main>
   <dialog id="dialog" aria-label="Bảng điều khiển pháo đài"></dialog>
   <div id="toasts" role="status" aria-live="polite"></div>
-  <div id="loading"><div class="loading-compass">⚙</div><p>Đang khởi động pháo đài…</p></div>
+  <div id="loading"><div><div class="loading-compass">⚙</div><p>ĐANG KHỞI ĐỘNG PHÁO ĐÀI…</p></div></div>
   <noscript>Bật JavaScript để chơi Pháo đài Cơ Khí.</noscript>
 </body>
 </html>
