@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-04T13:12:52.723Z",
+  "passed": 32,
+  "failed": 0,
+  "total": 32,
+  "results": [
+    {
+      "name": "Core maths modules and bank still match SHA-256 baseline",
+      "passed": true
+    },
+    {
+      "name": "Five skill groups cover every question; map 6 keeps 3 phases × 5",
+      "passed": true
+    },
+    {
+      "name": "Every question has four non-empty hint levels; level 4 is the bank explanation",
+      "passed": true
+    },
+    {
+      "name": "Level-3 side hints describe the true answer (no invented facts)",
+      "passed": true
+    },
+    {
+      "name": "Level-3 ratio hints name the correct roles for every build/calculate question",
+      "passed": true
+    },
+    {
+      "name": "Hints.check equals the original journey checker for correct and wrong answers",
+      "passed": true
+    },
+    {
+      "name": "Side diagnosis: every wrong side gets a true statement about that side",
+      "passed": true
+    },
+    {
+      "name": "Build-ratio diagnosis detects swapped numerator/denominator and wrong function exactly",
+      "passed": true
+    },
+    {
+      "name": "Calculate diagnosis: reciprocal and other-angle errors are recognised, never on the right value",
+      "passed": true
+    },
+    {
+      "name": "Special-angle and complementary diagnosis messages are mathematically true",
+      "passed": true
+    },
+    {
+      "name": "Fresh learning profile reports no data instead of invented percentages",
+      "passed": true
+    },
+    {
+      "name": "First-try vs after-retry, hints, solution view and review list are recorded separately",
+      "passed": true
+    },
+    {
+      "name": "Solving twice in one session does not double count",
+      "passed": true
+    },
+    {
+      "name": "Review item clears only after a clean first-try solve in review mode",
+      "passed": true
+    },
+    {
+      "name": "Manual mark/unmark works",
+      "passed": true
+    },
+    {
+      "name": "Persistence round-trip and corrupted data recovery",
+      "passed": true
+    },
+    {
+      "name": "Migration from v3.1.0 keeps old totals as labelled legacy figures only",
+      "passed": true
+    },
+    {
+      "name": "Old v3.1 save still loads with new defaults and its session",
+      "passed": true
+    },
+    {
+      "name": "CSV export has UTF-8 BOM, Vietnamese headers and escapes commas/quotes",
+      "passed": true
+    },
+    {
+      "name": "Export rows contain no personal-name fields",
+      "passed": true
+    },
+    {
+      "name": "Import validates structure, rejects bad rows and de-duplicates sessions",
+      "passed": true
+    },
+    {
+      "name": "Teacher stats over empty data are empty, not fabricated",
+      "passed": true
+    },
+    {
+      "name": "Learning achievements unlock from real profile thresholds only",
+      "passed": true
+    },
+    {
+      "name": "Original six result achievements unchanged",
+      "passed": true
+    },
+    {
+      "name": "Journey records learning items, hint ladder keeps the original one-time −10 point rule",
+      "passed": true
+    },
+    {
+      "name": "Teacher preview never writes to the learning record",
+      "passed": true
+    },
+    {
+      "name": "Finishing a zone ends the session and attaches a learning summary to the result",
+      "passed": true
+    },
+    {
+      "name": "Resumed journey keeps the same learning session id (no duplicate rows on reload)",
+      "passed": true
+    },
+    {
+      "name": "Practice selection: right skills, requested count, no duplicates, easy first",
+      "passed": true
+    },
+    {
+      "name": "Practice session from teacher (record:false) writes nothing",
+      "passed": true
+    },
+    {
+      "name": "All new modules and stylesheets are referenced locally by index.html",
+      "passed": true
+    },
+    {
+      "name": "No network, CDN or AI API used by any script",
+      "passed": true
+    }
+  ]
+}

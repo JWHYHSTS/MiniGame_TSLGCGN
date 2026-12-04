@@ -1,99 +1,117 @@
-# ⚙ Pháo đài Cơ Khí — v3.1.0
+# ⚙ Pháo Đài Cơ Khí — Trigonometry Defense · v4.0.0
 
-## Sửa giao diện v3.1
+**Game thủ thành giáo dục phong cách Steampunk** dành cho **Toán 9 – Bài 11: Tỉ số lượng giác của góc nhọn** (SGK *Kết nối tri thức với cuộc sống*, tập một, các trang 66–70).
 
-Bản đồ được co đồng nhất theo tỉ lệ 1280:720 để hiển thị toàn bộ đường đi, căn cứ và 12 ô xây tháp trong vùng chiến trường. Đã bỏ tác động của kích thước Canvas cũ làm phóng lớn và cắt mất phần dưới. Vị trí bấm/kéo thả luôn co cùng hình vẽ.
+Học sinh đóng vai kỹ sư bảo vệ thành phố cơ khí: dựng tháp chặn robot và **giải đúng bản vẽ Toán để nạp năng lượng cho mỗi đợt tấn công**. Thông điệp của game: *Mỗi bản vẽ đúng, một phòng tuyến mạnh hơn.*
 
-Thanh bản vẽ, nút wave, bảng địch và nhật ký nằm ở các hàng riêng ngoài chiến trường. Bảng nâng cấp nằm trong thanh dưới, không nổi lên che bản đồ. Giao diện tự tính lại khi đổi kích thước cửa sổ, zoom hoặc xoay màn hình. Câu hỏi, luật chơi, PIN giáo viên và khóa lưu tiến trình v3 được giữ nguyên.
+Phiên bản 4.0 nâng cấp từ 3.1.0. Ngân hàng 228 câu, sáu khu vực, 67 bản vẽ/wave, 72 vị trí xây tháp, năm loại tháp, sáu Boss và toàn bộ cơ chế chiến đấu được giữ nguyên.
 
-Bản thủ thành được sửa theo **ảnh mẫu và folder Space Product Defense 9 v1.3 bạn gửi**: địch đi theo đường đến căn cứ cuối tuyến, kéo tháp từ thanh vũ khí phía dưới vào các ô **+**, robot gác chặn địch, nâng tháp và chọn nhánh. Chủ đề đổi thành nhà máy, bánh răng, lò hơi và robot cơ khí.
+---
 
-**Bộ câu hỏi tỉ số lượng giác của game đang chỉnh được giữ nguyên.** File thủ thành tham khảo được dùng cho cơ chế chiến đấu và bố cục; không đưa bộ câu hỏi phương trình tích của file mẫu vào game này.
+## 1. Cách mở game
 
-## Mở game
+1. Giải nén **toàn bộ** tệp ZIP.
+2. Mở thư mục `PhaoDaiCoKhi_Enhanced`.
+3. Mở `index.html` bằng Chrome, Edge hoặc Firefox. Trên Windows có thể bấm đúp `CHAY_GAME.bat`.
 
-1. Giải nén **toàn bộ ZIP**.
-2. Vào folder `Phao-Dai-Co-Khi`.
-3. Mở `index.html`. Trên Windows cũng có thể bấm `CHAY_GAME.bat`.
+Game chạy **hoàn toàn offline**: không cần cài đặt, tài khoản, máy chủ hay Internet. Nếu trình duyệt hạn chế mở tệp cục bộ, có thể chạy `node tools/serve.cjs` (cần Node.js) rồi mở `http://localhost:5173`.
 
-Game chạy cục bộ, không cần cài thư viện, tài khoản, backend hay kết nối Internet. Nếu trình duyệt hạn chế mở tệp, có thể chạy `node tools/serve.cjs` rồi mở địa chỉ mà chương trình in ra (mặc định `http://localhost:5173`).
+## 2. Các chế độ
 
-## Cách chơi
+| Chế độ | Dành cho | Đặc điểm |
+|---|---|---|
+| **Hành trình** (chế độ chính) | Mọi học sinh | Tower Defense sáu khu. Mỗi wave cần một bản vẽ đúng. Có điểm, sao và Boss. |
+| **Luyện tập hỗ trợ** | Học sinh cần củng cố | Chọn 1–5 nhóm kỹ năng, 5/10/15 câu. Không giới hạn thời gian, gợi ý không trừ điểm, được thử lại, không cần chiến đấu. |
+| **Luyện tập nhanh trên lớp** | Khởi động, làm theo cặp, củng cố cuối giờ | 3/5/10 câu, có chế độ trình chiếu chữ lớn. |
+| **Ôn tập lỗi sai** | Sau khi luyện tập | Tự gom các câu đã sai, dùng nhiều gợi ý (từ mức 2) hoặc được đánh dấu. Giải đúng ngay lần đầu (không xem quá gợi ý mức 1) thì câu được gỡ khỏi danh sách. |
 
-- Chọn một khu vực. Ban đầu căn cứ có **20 HP**, kho có **120 năng lượng**.
-- **Kéo** tháp từ thanh vũ khí đến ô **+**. Ô hợp lệ hiện xanh. Hoặc **bấm chọn tháp rồi bấm ô trống**; dùng Tab/Enter cũng được.
-- Bấm **GIẢI BẢN VẼ**, làm câu hỏi, đọc lời giải và trở lại trận. Giải đúng mới được bắt đầu wave. Mở lại câu đã đúng không cấp lại điểm hoặc năng lượng.
-- Bấm **BẮT ĐẦU WAVE**. Tháp tự bắn, robot gác chặn địch trên đường. Bảng **SẮP TỚI** báo loại đợt, số địch và đội hình. Chạm địch để xem HP, giáp và kỹ năng Boss.
-- Chạm tháp đã đặt để xem tầm bắn và nâng cấp. **Cấp 2** nâng chỉ số và đổi hình; **cấp 3** chọn một trong hai nhánh. Bán nhận lại **75% tổng năng lượng đã đầu tư**. Có thể xây, nâng và bán trong trận.
-- Diệt mỗi địch nhận **15 năng lượng**; hết wave nhận thêm **25**. Bản vẽ đúng cấp năng lượng theo khu và chuỗi đúng; khu 5–6 được tăng phần thưởng để phù hợp độ khó. Câu đúng cũng tạo tăng tốc bắn tạm thời như cơ chế mẫu.
-- Sau khi chặn wave, bấm **BẢN VẼ TIẾP THEO**. Số wave giữ bằng số câu mỗi lượt của bản gốc để không bỏ câu nào.
-- **1× → 2× → 3×** đổi tốc độ chiến đấu. Khi mở bản vẽ, tạm dừng hoặc chuyển sang tab khác, chiến đấu dừng.
-- Giữa các đợt, khi chưa chọn tháp, bảng chỉ huy có nút **SỬA +5 HP · 45 năng lượng**. Nếu căn cứ hỏng, sửa và thử lại wave đang chơi; giữ bài đã giải, điểm toán và tháp. Năng lượng diệt địch của wave thất bại được trừ khỏi số dư.
+Tất cả chế độ dùng chung ngân hàng câu hỏi, giao diện bản vẽ và hồ sơ học tập. Game vẫn là **một ứng dụng duy nhất**.
 
-Căn cứ được bảo vệ bằng các tháp dọc tuyến. Boss cuối mỗi khu gây 20 sát thương nếu vượt qua, nên cần chặn trước căn cứ.
+## 3. Cách chơi hành trình
 
-## Vũ khí
+- **Đặt tháp:** kéo thẻ tháp vào ô **+**, hoặc chọn tháp (phím **1–5**) rồi chạm ô. Ô hợp lệ sáng lên.
+- **Giải bản vẽ:** bấm **GIẢI BẢN VẼ** (phím **Q**). Khi cửa sổ bản vẽ mở, **toàn bộ trận chiến dừng**, không có đồng hồ đếm ngược.
+- **Bắt đầu wave:** giải đúng rồi bấm **BẮT ĐẦU WAVE** (phím **W**). Bảng *Sắp tới* cho biết đội hình robot. Trước đợt Boss có cảnh báo sọc đỏ.
+- **Nâng cấp:** chạm tháp đã đặt để xem chỉ số. Cấp 2 đổi hình dạng tháp. Cấp 3 chọn một trong hai nhánh, có **bảng so sánh chỉ số trước/sau**. Bán tháp nhận lại 75%.
+- **Sửa căn cứ:** giữa các đợt sửa +5 HP với 45 năng lượng. Nếu căn cứ hỏng, màn *Phòng tuyến cần sửa chữa* tách **kết quả học tập** (vẫn giữ) khỏi **kết quả chiến thuật**.
+- **Tốc độ:** 1×/2×/3× (phím **F**). **Esc** để tạm dừng.
 
-| Tháp | Giá | Mở khi | Cơ chế | Hai nhánh cấp 3 |
-| --- | ---: | --- | --- | --- |
-| Xưởng Robot Gác | 40 | Ban đầu | Đưa 1/2/3 robot ra đường theo cấp; mỗi robot chặn một địch và trao đổi sát thương | Robot Khiên / Robot Xung Kích |
-| Pháo Liên Thanh | 55 | Ban đầu | Đạn bay tới mục tiêu, tốc độ cao | Liên Thanh Siêu Tốc / Đạn Xuyên Giáp |
-| Trạm Hơi Lạnh | 75 | Qua khu 1 | Đạn làm chậm địch | Bão Hơi Lạnh / Tia Đóng Băng |
-| Pháo Áp Suất | 80 | Qua khu 2 | Sát thương lớn vào một mục tiêu | Áp Suất Cực Đại / Pháo Tầm Xa |
-| Tháp Tesla | 105 | Qua khu 3 | Điện nối nhiều địch trong tầm | Tesla Chuỗi / Tesla Quá Tải |
+Lần đầu vào Xưởng Đúc, **hướng dẫn tương tác 10 bước** tự mở (có đèn chiếu, mũi tên và nút *Bỏ qua*/*Trước*/*Tiếp*). Có thể xem lại từ *Hướng dẫn chơi* hoặc menu tạm dừng.
 
-Giá nâng cấp cấp 1 → 2 là 75% giá xây, cấp 2 → 3 là 110%, làm tròn. Tháp mới mở có thể dùng khi quay lại các khu trước. Trong chơi thử giáo viên, tất cả tháp được mở.
+**Điểm Toán tách khỏi tài nguyên chiến đấu:** khung **TOÁN** (màu hổ phách) trên HUD hiện điểm Toán, số bản vẽ đúng và chuỗi đúng. Diệt robot chỉ cho năng lượng, không cộng điểm Toán.
 
-## Sáu khu
+## 4. Sáu khu vực
 
-Giữ đúng **6 đường đi và 72 vị trí đặt tháp** từ file tham khảo: 12 ô/map. Các ô nằm ngoài đường và trong tầm bắn hữu dụng. Mỗi khu có tranh nhà máy riêng, hai loại robot thường và một robot chỉ huy.
+| Khu | Kỹ năng Toán | Bản vẽ/wave | Robot thường | Boss và kỹ năng |
+|---|---|---:|---|---|
+| 01 Xưởng Đúc | Nhận diện cạnh | 10 | Robot trinh sát, robot nhện | Đốc Công Sắt: Quá tải động cơ |
+| 02 Tháp Đồng Hồ | Nhận diện và xây dựng công thức | 10 | Robot đồng hồ, thiết giáp đồng | Chúa Tể Bánh Răng: Lướt đường ray |
+| 03 Mạng Đường Ống | Tính giá trị tỉ số lượng giác | 10 | Sâu ống, bồn áp suất | Titan Lò Hơi: Giáp bánh răng |
+| 04 Đường Ray Thép | Giá trị góc đặc biệt | 12 | Robot một bánh, xe bọc thép | Chỉ Huy Đường Ray: Tự sửa chữa |
+| 05 Xưởng Trên Không | Tỉ số lượng giác của hai góc phụ nhau | 10 | Drone, phi thuyền bọc giáp | Bạo Chúa Tuabin: Triệu hồi robot |
+| 06 Thành Trì Titan | Tổng hợp năm kỹ năng | 15 | Cầu lõi đen, cận vệ Titan | Titan Bánh Răng: Hai giai đoạn |
 
-| Khu | Câu/wave mỗi lượt | Ngân hàng câu | Robot chỉ huy và kỹ năng |
-| --- | ---: | ---: | --- |
-| Xưởng Đúc | 10 | 30 | Đốc Công Sắt: quá tải động cơ, tăng tốc và sát thương |
-| Tháp Đồng Hồ | 10 | 40 | Chúa Tể Bánh Răng: vượt một đoạn đường ray |
-| Mạng Đường Ống | 10 | 30 | Titan Lò Hơi: tái tạo lá chắn |
-| Đường Ray Thép | 12 | 36 | Chỉ Huy Đường Ray: hồi máu |
-| Xưởng Trên Không | 10 | 32 | Bạo Chúa Tuabin: gọi robot hộ vệ |
-| Thành Trì Titan | 15 | 60 | Titan Bánh Răng: dựng khiên, tăng tốc, gọi cận vệ |
-| **Tổng** | **67** | **228** | |
+Mười hai loại robot thường có **hình dáng riêng** (không còn là một mẫu được đổi màu). Tháp mở dần: Trạm Hơi Lạnh sau khu 1, Pháo Áp Suất sau khu 2, Tháp Tesla sau khu 3.
 
-Các wave thường luân phiên trinh sát, tốc kích và thiết giáp; wave cuối có Boss. Thành Trì Titan giữ đủ năm nhóm kỹ năng toán gốc, ba câu/nhóm.
+## 5. Hỗ trợ học tập
 
-## Câu hỏi và giáo viên
+**Gợi ý 4 mức** (sinh từ dữ liệu của chính câu hỏi, không sửa ngân hàng):
+1. *Nhắc kiến thức*: định nghĩa, công thức.
+2. *Định hướng*: góc đang xét, tam giác vuông tại đâu, gợi ý gốc của câu.
+3. *Hướng dẫn từng bước*: xác định cạnh huyền, cạnh đối, cạnh kề rồi lập tỉ số.
+4. *Lời giải*: lời giải chính xác từ ngân hàng câu hỏi.
 
-Ngân hàng `data/questions.json` và bốn mô-đun `math-engine.js`, `triangle.js`, `question-engine.js`, `validator.js` **trùng từng byte với bản gốc**. Giữ ID, dữ kiện, góc xét, tọa độ hình, đáp án, lời giải, gợi ý, cơ chế tương tác và cách chọn câu mỗi lượt. Phạm vi: Bài 11, SGK Toán 9 Kết nối tri thức tập 1, trang in 66–70.
+**Khi trả lời sai,** game không hiện lời giải ngay. Game chỉ nêu lỗi cụ thể khi **xác định chắc chắn** được lỗi, ví dụ: chọn nhầm cạnh huyền, đổi chỗ tử và mẫu, lắp nhầm sang hàm khác, nhập giá trị của góc còn lại, nhầm 30° với 60°, quên đổi sin↔cos ở góc phụ. Các trường hợp khác dùng lời động viên chung. Đây là **hệ thống quy tắc lập trình sẵn, không phải AI**.
 
-Giữ tương tác nhận biết cạnh, kéo thả tỉ số, nhập phân số/căn, ghép giá trị góc đặc biệt và nối góc phụ. Vì giữ nguyên câu hỏi, một số đề vẫn nhắc cổng, cầu hoặc tinh thể; trong chủ đề mới chúng được dùng như các bản vẽ kỹ thuật. Map 4 vẫn có 12 giá trị đặc biệt với ba biến thể, không phải 36 giá trị khác nhau.
+**Hồ sơ học tập** gồm: số câu đã luyện, lượt đúng/sai, độ chính xác, số câu đúng ngay lần đầu và đúng sau sửa lỗi, số lần gợi ý, số câu ôn lại thành công, thời gian luyện tập tích cực, tiến độ sáu khu và biểu đồ thanh cho năm nhóm kỹ năng. Kết quả học tập, điểm thưởng Game và kết quả chiến đấu được hiển thị riêng. Khi chưa có dữ liệu, game ghi *“Chưa có dữ liệu luyện tập”*; tỉ lệ hiển thị là **tỉ lệ thực hiện trên thiết bị**, không phải mức thành thạo đã kiểm định.
 
-Chế độ giáo viên ở menu, nút mũ tốt nghiệp. **Pass: `05067379`**.
+## 6. Chế độ giáo viên — Teacher Control Center
 
-Giáo viên xem toàn bộ câu hỏi/đáp án/lời giải, tìm câu, xem kiểm định và thông tin hình học, chơi thử từng khu/Boss, mở khóa tất cả hoặc xóa save sau xác nhận. Chơi thử không ghi điểm, sao, thành tích hay ghi đè trận thật. Đổi pass tại `TEACHER_PASSWORD` trong `js/config.js`, giữ dạng chuỗi để không mất số 0 đầu.
+Nút mũ tốt nghiệp ở thanh trên hoặc *Chế độ giáo viên* ở menu. Mật khẩu giữ nguyên như bản 3.1; xem `TEACHER_GUIDE.md`. Gồm năm thẻ: Tổng quan · Ngân hàng câu hỏi (tìm kiếm, lọc theo khu/dạng/mức độ/nhóm kiến thức, xem đáp án, lời giải, hình vẽ, kiểm định, thang gợi ý) · Điều khiển luyện tập (chơi thử, mở khóa, trình chiếu) · Thống kê học tập · Xuất/nhập CSV, JSON.
 
-## Điểm và lưu
+## 7. Lưu tiến trình
 
-Giữ cách tính điểm toán, chuỗi đúng, accuracy và sao của bản gốc. Diệt robot chỉ cấp tài nguyên chiến đấu, không tăng điểm toán hoặc accuracy. Hoàn thành khu: một sao; accuracy ≥75%: hai sao; accuracy ≥90% và chuỗi tốt nhất ≥4: ba sao. Chơi lại giữ kỷ lục.
+- Tiến trình hành trình lưu ở khóa `mechanical-fortress-v3`, **giữ nguyên định dạng 3.1.0**: bản lưu cũ mở được ngay, kể cả trận đang dở.
+- Hồ sơ học tập lưu riêng ở `mechanical-fortress-learning-v4`. Lần đầu mở v4, số tổng của bản cũ được chuyển sang và ghi rõ là *dữ liệu từ 3.1.0*. Game **không tạo** dữ liệu từng câu giả cho quá khứ.
+- Dữ liệu chơi thử của giáo viên **không** ghi vào điểm, sao, thành tích hay hồ sơ học tập.
+- Dữ liệu chỉ nằm trên **trình duyệt của thiết bị đang dùng**, không tự đồng bộ giữa các máy. Để tổng hợp, dùng *Xuất CSV/JSON* rồi *Nhập* ở máy giáo viên.
+- Nếu trình duyệt chặn lưu trữ, game vẫn chơi được trong phiên và có thông báo.
 
-Lưu bài hiện tại, lỗi, gợi ý, nháp, tốc độ, HP căn cứ, năng lượng, tháp/nhánh, robot gác, địch và đạn đang bay. Mở lại **cùng địa chỉ trên cùng trình duyệt** rồi chọn TIẾP TỤC. Bản v3 dùng khóa lưu `mechanical-fortress-v3`; trận cũ của cơ chế lõi giữa màn hình không được tiếp tục bằng cơ chế đường đi mới. Reset yêu cầu xác nhận. Nếu localStorage bị chặn, game dùng bộ nhớ phiên và thông báo.
+## 8. Cài đặt và thiết bị
 
-Nhạc và hiệu ứng được tạo bằng Web Audio, có tắt/bật và thanh chỉnh âm lượng trong Cài đặt. Âm thanh cần thao tác người chơi để khởi động. Trên điện thoại, màn hình ngang cho chiến trường lớn hơn; thanh vũ khí có thể cuộn ngang khi màn hình hẹp.
+Âm lượng tổng/nhạc/hiệu ứng, tắt âm thanh, **chế độ lớp học** (tắt nhạc, hiệu ứng rất nhỏ), **giảm chuyển động** (tắt rung, hạt, chuyển cảnh), **chế độ trình chiếu** (chữ và công thức lớn, tương phản cao). Âm thanh được tạo bằng Web Audio, không dùng nhạc có bản quyền, và chỉ phát sau thao tác đầu tiên của người dùng.
 
-## Folder
+Hỗ trợ máy tính, máy tính bảng, điện thoại (dọc và ngang) và máy chiếu. Đã kiểm tra trên Chrome ở 8 kích thước (xem `QA_REPORT.md`). Mọi thao tác kéo thả đều có cách chạm/bấm và bàn phím thay thế. Trên điện thoại, xoay ngang để chiến trường lớn hơn.
 
-| Tệp/folder | Nội dung |
-| --- | --- |
+## 9. Xử lý lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Màn hình trắng, “Chưa mở được pháo đài” | Giải nén **toàn bộ** ZIP, không mở `index.html` từ bên trong tệp nén. |
+| Không có âm thanh | Bấm vào màn hình một lần; kiểm tra nút loa, *Chế độ lớp học* và âm lượng trong Cài đặt. |
+| Mất tiến trình | Tiến trình gắn với **cùng trình duyệt và cùng thư mục**. Chế độ ẩn danh sẽ xóa dữ liệu khi đóng. |
+| Chiến trường nhỏ trên điện thoại | Xoay ngang thiết bị. |
+| Máy yếu, hình giật | Bật *Giảm chuyển động* trong Cài đặt. |
+
+## 10. Cấu trúc thư mục
+
+| Tệp/thư mục | Nội dung |
+|---|---|
 | `index.html`, `CHAY_GAME.bat` | Mở game |
-| `css/route.css` | HUD, chiến trường và thanh tháp theo bố cục mẫu |
-| `css/fortress.css` | Chủ đề cơ khí, menu, bản đồ, cửa sổ toán |
-| `css/main.css`, `game.css`, `responsive.css` | Điều khiển chung và tương tác toán |
-| `js/route-data.js` | Đường đi, 72 ô, vũ khí, nhánh, robot và kỹ năng Boss |
-| `js/defense-engine.js` | Cơ chế từ mẫu, robot gác, đạn, giáp, khiên, sinh địch, snapshot |
-| `js/defense-renderer.js` | Gắn Canvas với bộ vẽ chiến trường |
-| `js/game.js`, `app.js` | Kết nối câu hỏi với wave, UI, lưu và kết quả |
-| `js/maps`, các engine toán, `teacher.js` | Câu hỏi và giáo viên |
-| `assets/images` | SVG cơ khí cục bộ, tháp ba cấp, robot, Boss, sáu nền |
-| `data` | Ngân hàng câu và baseline SHA-256 |
-| `tests` | Kiểm tra toán, chiến đấu/controller, kết quả và checklist |
-| `tools` | Máy chủ cục bộ và xuất ngân hàng |
+| `css/theme.css` | **Design System v4** (token màu, chữ, khoảng cách, nút, panel, animation, responsive) và mọi màn hình mới |
+| `css/main.css`, `game.css`, `responsive.css`, `fortress.css`, `route.css` | Kiểu gốc (giữ để các tương tác toán hoạt động như cũ) |
+| `js/sprites.js` | Robot, Boss, tháp (3 cấp × 2 nhánh) và robot gác vẽ thủ tục có animation |
+| `js/battle-renderer.js` | Chiến trường động: băng chuyền, đạn có vệt, tia Tesla, va chạm, Boss xuất hiện, thanh máu Boss, rung màn hình |
+| `js/learning.js` | Hồ sơ học tập, migration, xuất/nhập, thống kê, thành tích học tập |
+| `js/hints.js` | Gợi ý 4 mức và chẩn đoán lỗi theo quy tắc |
+| `js/blueprint.js` | Cửa sổ “Bản vẽ kỹ thuật” dùng chung |
+| `js/practice.js`, `js/tutorial.js` | Ba chế độ luyện tập; hướng dẫn tương tác |
+| `js/game.js`, `js/app.js`, `js/teacher.js` | Điều khiển trận, màn hình, Trung tâm giáo viên |
+| `js/math-engine.js`, `triangle.js`, `question-engine.js`, `validator.js`, `data/questions.json` | **Lõi toán học gốc — không thay đổi** (khớp SHA-256 baseline) |
+| `js/route-data.js`, `defense-engine.js` | Dữ liệu và cơ chế chiến đấu gốc (chỉ thêm các hook hiệu ứng tùy chọn) |
+| `tests/` | `npm test` (697 kiểm tra) và `npm run test:browser` (kiểm thử trình duyệt) |
+| `screenshots/` | Ảnh chụp giao diện thật của bản 4.0 |
 
-Kiểm tra mã bằng `npm test` (không cần cài dependency). Xem `QA_REPORT.md` để biết phạm vi kiểm tra.
+Kiểm thử: `npm test` không cần cài thư viện. Kiểm thử trình duyệt `npm run test:browser` cần Playwright và Chrome; nếu thiếu, script sẽ tự bỏ qua.
+
+**Phạm vi kiến thức:** ngân hàng câu hỏi bám các trang 66–70. Phần *sử dụng máy tính cầm tay* và các bài tập cuối Bài 11 **chưa có** trong ngân hàng (xem đề xuất mở rộng trong `QA_REPORT.md`).

@@ -1,7 +1,7 @@
 (function(T){
   'use strict';
   let memory={};
-  const fresh=()=>({version:1,maps:{},unlocked:1,bossClear:false,achievements:[],settings:{master:.65,music:.45,sfx:.75,muted:false,reducedMotion:false},session:null,totals:{score:0,seconds:0,correct:0,attempts:0,maxCombo:0}});
+  const fresh=()=>({version:1,maps:{},unlocked:1,bossClear:false,achievements:[],settings:{master:.65,music:.45,sfx:.75,muted:false,reducedMotion:false,classroom:false,presentation:false},session:null,tutorialDone:false,totals:{score:0,seconds:0,correct:0,attempts:0,maxCombo:0}});
   function safeRead(key){try{return localStorage.getItem(key);}catch(_){return memory[key]||null;}}
   function safeWrite(key,value){memory[key]=value;try{localStorage.setItem(key,value);return true;}catch(_){return false;}}
   function load(){
