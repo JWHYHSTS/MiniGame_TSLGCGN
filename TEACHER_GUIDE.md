@@ -1,13 +1,26 @@
-# Hướng dẫn dành cho giáo viên — Pháo Đài Cơ Khí v4.0
+# Hướng dẫn dành cho giáo viên — Pháo Đài Cơ Khí Online v5.0
 
-## 1. Mở Trung tâm điều khiển giáo viên
+## A. Tài khoản giáo viên (mới ở v5)
+1. Mở game → thẻ **Giáo viên** → *Đăng ký giáo viên*: họ tên, trường, email công việc, mật khẩu (≥ 8 ký tự, có chữ và số).
+2. Mở email để **xác nhận địa chỉ** (kiểm tra cả Spam). Sau đó đăng nhập: tài khoản ở trạng thái **CHỜ DUYỆT** cho đến khi quản trị viên duyệt. Khi chờ duyệt, bạn không thấy dữ liệu học sinh và không tạo được lớp.
+3. Được duyệt → nút **mũ tốt nghiệp** (hoặc *Chế độ giáo viên*) mở hai lựa chọn: **Trung tâm quản lý lớp** (online) và **Công cụ dạy học trên máy này** (ngân hàng câu, trình chiếu, chơi thử — không ghi kết quả).
+4. Quên mật khẩu: *Quên mật khẩu?* ở thẻ Giáo viên → liên kết đặt lại gửi qua email.
 
-Bấm biểu tượng **mũ tốt nghiệp** ở thanh trên, hoặc chọn **Chế độ giáo viên** ở menu chính.
+> **Đã bỏ mật khẩu `05067379`** của bản cũ. Mật khẩu viết trong JavaScript ai cũng đọc được, nên quyền giáo viên nay do máy chủ quyết định theo tài khoản đã được duyệt.
 
-- **Mật khẩu:** `05067379`, giữ nguyên như bản 3.1. Có thể đổi tại `TEACHER_PASSWORD` trong `js/config.js`; giữ dạng chuỗi để không mất số 0 ở đầu.
-- Mật khẩu không hiển thị trên giao diện học sinh.
-- **Lưu ý về bảo mật:** đây là mật khẩu được kiểm tra bằng JavaScript trong một game offline. Nó chỉ **giới hạn truy cập giao diện**, không phải hệ thống bảo mật tài khoản. Học sinh có hiểu biết kỹ thuật vẫn có thể đọc mã nguồn.
-- Khi đóng chế độ giáo viên, hoặc khi giao *Phiên cho học sinh*, game tự thoát khỏi quyền giáo viên.
+## B. Trung tâm quản lý lớp (`dashboard.html`)
+- **Lớp học:** tạo nhiều lớp (tên, năm học, mô tả). Mỗi lớp có **mã 8 ký tự** (không có 0/O/1/I để khỏi nhầm). *Cài đặt & mã lớp*: tạo mã mới (mã cũ ngừng ngay), tắt/bật mã, đặt hạn dùng, lưu trữ lớp, bật/tắt bảng xếp hạng.
+- **Mời học sinh:** nhập **chính xác** tên đăng nhập học sinh đưa cho bạn. Hệ thống không cho tìm kiếm danh sách học sinh để bảo vệ quyền riêng tư. Học sinh chấp nhận lời mời trong *Trung tâm học sinh*.
+- **Học sinh:** số câu, tỉ lệ đúng ngay, sửa lỗi, gợi ý, 5 nhóm kỹ năng, lần hoạt động gần nhất; *Xóa khỏi lớp* (giữ tài khoản và kết quả); *Yêu cầu cấp lại MK* (sau khi bạn đã gặp và xác minh học sinh) — quản trị viên sẽ cấp mật khẩu tạm.
+- **Nhiệm vụ:** tiêu đề, số câu (1–30), nhóm kỹ năng, thời điểm bắt đầu, hạn nộp, mục tiêu đúng ngay (%), mục tiêu học tập, hướng dẫn. Máy chủ chọn câu và **chốt danh sách câu**. Xem *Kết quả* từng học sinh (hoàn thành, đúng hạn, đạt mục tiêu); *Sửa* hạn/mục tiêu/trạng thái (mở, đóng, lưu trữ).
+- **Thống kê:** lọc theo khoảng ngày, nhóm kỹ năng, nhiệm vụ; tỉ lệ đúng ngay, sửa lỗi, độ chính xác theo lượt, câu dùng gợi ý, theo tuần, câu nhiều lỗi nhất.
+- **Xuất dữ liệu:** Excel (.xlsx) hoặc CSV (UTF-8, mở đúng tiếng Việt), lọc theo ngày, tùy chọn **ẩn danh**. Chỉ câu được máy chủ xác minh mới tính là đúng. Hãy bảo quản tệp như hồ sơ học sinh.
+
+Các mục dưới đây mô tả **Công cụ dạy học trên máy** (giữ từ v4).
+
+## 1. Mở công cụ dạy học trên máy
+
+Bấm biểu tượng **mũ tốt nghiệp** ở thanh trên (cần đăng nhập tài khoản giáo viên đã duyệt) → *Công cụ dạy học trên máy này*. Khi đóng công cụ, hoặc khi giao *Phiên cho học sinh*, game tự thoát khỏi quyền giáo viên.
 
 ## 2. Năm thẻ chức năng
 

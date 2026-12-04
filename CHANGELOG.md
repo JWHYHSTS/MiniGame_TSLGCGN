@@ -1,5 +1,30 @@
 # CHANGELOG — Pháo Đài Cơ Khí
 
+## 5.0.0 — Pháo Đài Cơ Khí Online (Supabase full-stack)
+
+### Thêm mới
+- **Tài khoản & vai trò** ADMIN / TEACHER / STUDENT / GUEST trên Supabase Auth. Học sinh đăng ký bằng tên đăng nhập (không email, không chờ duyệt) qua Edge Function `student-signup`; giáo viên đăng ký bằng email và chờ quản trị viên duyệt; quyền admin chỉ cấp bằng SQL.
+- **Cổng tài khoản steampunk**: đăng nhập học sinh/giáo viên, hiện/ẩn mật khẩu, cảnh báo Caps Lock, quên mật khẩu, đăng ký, chế độ khách, trang chờ duyệt / bị khóa / đặt mật khẩu mới.
+- **Trung tâm học sinh**: nhiệm vụ, lớp học (mã lớp, lời mời, rời lớp), thông báo, bảng xếp hạng lớp, hồ sơ (biệt danh, ẩn khỏi bảng xếp hạng, đổi mật khẩu, 5 nhóm kỹ năng).
+- **Trung tâm quản lý** (`dashboard.html`): giáo viên (lớp, mã lớp, mời, học sinh, nhiệm vụ, thống kê, xuất XLSX/CSV, ẩn danh) và quản trị (tổng quan, duyệt giáo viên, tài khoản, lớp, khôi phục mật khẩu, nhật ký, MFA).
+- **Đồng bộ đám mây**: hàng đợi offline-first, gửi idempotent, máy chủ chấm lại đáp án, lưu tiến trình có kiểm tra phiên bản và gộp khi xung đột, chỉ báo trạng thái, tự thử lại.
+- **Nhiệm vụ** chốt danh sách câu hỏi (`question_ids` + `bank_version`), hạn nộp, mục tiêu đúng ngay, kết quả đúng hạn/đạt mục tiêu.
+- Thông báo trong ứng dụng; bảng xếp hạng trong lớp (tắt mặc định).
+- 9 migration, 2 Edge Function, bộ kiểm thử RLS 52 ca, 24 kiểm thử v5, CSP + security headers, build tự host supabase-js.
+
+### Thay đổi
+- **Bỏ mật khẩu giáo viên viết trong JavaScript** (`TEACHER_PASSWORD`). Chế độ giáo viên trong game chỉ mở với tài khoản giáo viên/quản trị đã được máy chủ xác nhận. Bài kiểm thử "PIN retained" được đổi có giải thích (giờ kiểm tra PIN đã bị bỏ).
+- Lưu trữ cục bộ tách theo tài khoản; khách giữ khóa cũ (tiến trình offline trước đây không mất). Đăng xuất xóa dữ liệu riêng của tài khoản trên trình duyệt.
+- `learning.solve()` lưu đáp án đã nộp để máy chủ xác minh; thêm chế độ phiên `assignment`.
+- Giao diện: bỏ chữ "Bài 11" trong game và dòng "6 khu vực · 67 bản vẽ · 6 robot chỉ huy" dưới nút bắt đầu.
+- Kiểm thử "không dùng mạng" (v4) đổi thành danh sách cho phép: lõi game vẫn không gọi mạng; chỉ tầng online được gọi đúng project Supabase.
+
+### Sửa lỗi phát hiện khi kiểm thử
+- `refresh_assignment_result`: trùng tên biến PL/pgSQL với tên cột (bộ test RLS phát hiện).
+- Đăng ký học sinh lỗi 500 trên preview thật: GoTrue ghi `app_metadata` sau INSERT → chuyển sang luồng hai pha an toàn.
+- Lần tự lưu cuối khi rời trang ghi lại khóa đã xóa lúc đăng xuất → chặn ghi khi đang đăng xuất.
+- Trang quản lý tràn ngang trên điện thoại (grid `min-width`).
+
 ## 4.0.0 — Premium Steampunk Educational Tower Defense
 
 ### Chức năng được bảo toàn

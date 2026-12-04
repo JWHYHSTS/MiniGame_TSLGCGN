@@ -1,4 +1,47 @@
-# QA REPORT — Pháo Đài Cơ Khí v4.0.0
+# QA REPORT — Pháo Đài Cơ Khí Online v5.0.0
+
+Ngày kiểm thử: 04/12/2026. Mọi dữ liệu thử nghiệm đều mang nhãn **TEST** và đã được xóa sau khi kiểm thử (database sau dọn dẹp: 0 tài khoản, 0 lớp, 228 câu hỏi).
+
+## V5-1. Kiểm thử tự động (`npm test`)
+| Bộ | Kết quả |
+|---|---|
+| `run-tests.cjs` (toán học, ngân hàng 228 câu, SHA-256 baseline) | **613/613** |
+| `defense-tests.cjs` (gameplay) | **52/52** |
+| `v4-tests.cjs` | **32/32** |
+| `v5-tests.cjs` (lưu trữ theo tài khoản, hàng đợi đồng bộ, gộp tiến trình, xuất CSV/XLSX, không lộ khóa bí mật, search_path, CSP, thứ tự script) | **24/24** |
+| **Tổng** | **721/721** |
+
+Hai bài kiểm thử cũ được đổi **có giải thích trong mã**: "PIN retained" → "no client-side teacher PIN" (đã bỏ PIN có chủ đích); "no network" → danh sách cho phép (lõi game vẫn không gọi mạng).
+
+## V5-2. Phân quyền trên database thật (`supabase/tests/rls_test.sql`)
+**52/52 đạt**, chạy dưới vai trò `authenticated`/`anon` với JWT giả lập, toàn bộ rollback. Bao gồm: chặn tự nâng quyền, chặn dùng `user_metadata`, đăng ký hai pha, giáo viên chờ duyệt không thấy học sinh, không tự duyệt, nhật ký không xóa được, mã lớp, nhiệm vụ chỉ hoàn thành khi đáp án được xác minh, cô lập giữa học sinh / giữa giáo viên, tài khoản bị khóa mất quyền kể cả với token cũ, giới hạn của khách.
+
+Supabase Advisors: **Security** chỉ còn cảnh báo "SECURITY DEFINER executable" cho các RPC có chủ đích (mỗi hàm tự kiểm tra người gọi); **Performance**: đã thêm index cho 8 khóa ngoại và khóa chính cho `rate_events`.
+
+## V5-3. Kiểm thử giao diện (Chrome headless, backend giả lập `tests/qa/mock-supabase.js`)
+2 kích thước (1366×768, 390×844) × {bản offline, cổng đăng nhập, học sinh + 5 thẻ Trung tâm học sinh + chơi nhiệm vụ, giáo viên chờ duyệt, trang giáo viên 6 thẻ, nút giáo viên trong game, trang quản trị 7 thẻ}: **0 lỗi JavaScript, 0 tràn ngang** (đã sửa lỗi tràn ở trang quản lý trên điện thoại). Bản offline: vào thẳng menu, không có ô mật khẩu giáo viên.
+
+## V5-4. Kiểm thử thật trên Vercel Preview + Supabase thật
+| Luồng | Kết quả |
+|---|---|
+| Đăng ký học sinh qua Edge Function | Lần đầu **lỗi 500** → tìm nguyên nhân (GoTrue ghi app_metadata sau INSERT) → sửa luồng hai pha → **đạt** |
+| Đăng xuất xóa dữ liệu riêng | Phát hiện 2 khóa bị ghi lại do lần tự lưu cuối → sửa → có kiểm thử |
+| Giáo viên đăng nhập, tạo lớp, mã lớp, giao nhiệm vụ, mời theo tên đăng nhập (có/không tồn tại) | Đạt |
+| Học sinh nhận lời mời, nhập mã sai / mã trùng | Đạt |
+| Học sinh làm nhiệm vụ 3 câu trong game → đồng bộ | Máy chủ: 3/3 câu **verified**, hoàn thành đúng hạn, đạt mục tiêu, 1 thông báo, tiến trình version 1 |
+| Học sinh gửi yêu cầu quên mật khẩu (chưa đăng nhập) → admin cấp mật khẩu tạm qua Edge Function `admin-users` | Đạt; đăng nhập được bằng mật khẩu tạm |
+| Admin khóa học sinh; nhật ký ghi lại | Đạt; học sinh bị khóa thấy trang "đang bị khóa", RPC đồng bộ trả 42501, không đọc được dữ liệu |
+| Thống kê lớp, xuất dữ liệu có tên / ẩn danh (mã `HS-…`, không có tên) | Đạt |
+
+## V5-5. Chưa kiểm thử được / cần người vận hành
+- Thư xác nhận email và đặt lại mật khẩu giáo viên: cần **SMTP riêng** và cấu hình *Site URL / Redirect URLs* (xem DEPLOYMENT.md §5). Tài khoản giáo viên/admin thử nghiệm được tạo bằng SQL nên luồng email chưa được kiểm thử đầu-cuối.
+- MFA: giao diện bật/xác minh TOTP đã kiểm thử giao diện; chưa quét mã bằng điện thoại thật.
+- Chưa thử trên Safari iOS và máy tính bảng thật; chưa kiểm thử tải lớn (nhiều lớp đồng thời).
+- Chưa có kiểm thử xâm nhập độc lập.
+
+---
+
+# (Lưu trữ) QA REPORT — Pháo Đài Cơ Khí v4.0.0
 
 Ngày kiểm tra: 04/12/2026. Mục này chỉ ghi những kiểm tra **đã thực sự chạy**.
 
