@@ -42,7 +42,7 @@
     show(){
       if(!this.authenticated)return;this.app.closeGame();this.app.scenery.set('menu');this.app.audio.setScene('menu');this.app.view='teacher';
       const tabs=[['overview','Tổng quan','grid'],['bank','Ngân hàng câu hỏi','book'],['control','Điều khiển luyện tập','present'],['stats','Thống kê học tập','chart'],['data','Xuất / nhập dữ liệu','download']];
-      this.app.root.innerHTML=`<section class="tc"><header class="tc-head"><div><span class="eyebrow">PHÁO ĐÀI CƠ KHÍ · v${T.CONFIG.VERSION}</span><h1>Trung tâm điều khiển giáo viên</h1><p>Teacher Control Center · ${this.app.bank.length} câu đã kiểm định · Bài 11, SGK Toán 9 KNTT tập 1, tr. 66–70</p></div><button class="text-button" data-exit>${U.icon('close')}Đóng chế độ giáo viên</button></header>
+      this.app.root.innerHTML=`<section class="tc"><header class="tc-head"><div><span class="eyebrow">PHÁO ĐÀI CƠ KHÍ · v${T.CONFIG.VERSION}</span><h1>Trung tâm điều khiển giáo viên</h1><p>Teacher Control Center · ${this.app.bank.length} câu đã kiểm định · SGK Toán 9 KNTT tập 1, tr. 66–70</p></div><button class="text-button" data-exit>${U.icon('close')}Đóng chế độ giáo viên</button></header>
         <nav class="tc-tabs" role="tablist">${tabs.map(([id,l,i])=>`<button role="tab" data-tab="${id}" aria-selected="${this.tab===id}" class="${this.tab===id?'active':''}">${U.icon(i)}${l}</button>`).join('')}</nav><div class="tc-body"></div></section>`;
       const root=this.app.root;root.querySelector('[data-exit]').onclick=()=>{this.authenticated=false;this.app.menu();};
       root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tab;this.show();});

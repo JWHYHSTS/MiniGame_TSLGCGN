@@ -10,7 +10,7 @@
     document.body.append(host);document.getElementById('loading')?.classList.add('done');document.body.classList.add('portal-open');
     setTimeout(()=>host?.querySelector('input:not([type=hidden]):not([tabindex="-1"]),button')?.focus(),60);return host;}
   function close(){host?.remove();host=null;document.body.classList.remove('portal-open');}
-  const head=(sub)=>`<header class="portal-head"><div class="portal-gear" aria-hidden="true">${U.icon('settings')}</div><div><span class="eyebrow">TOÁN 9 · BÀI 11 · TỈ SỐ LƯỢNG GIÁC</span><h1>PHÁO ĐÀI CƠ KHÍ <span>ONLINE</span></h1>${sub?`<p>${sub}</p>`:''}</div></header>`;
+  const head=(sub)=>`<header class="portal-head"><div class="portal-gear" aria-hidden="true">${U.icon('settings')}</div><div><span class="eyebrow">TOÁN 9 · TỈ SỐ LƯỢNG GIÁC</span><h1>PHÁO ĐÀI CƠ KHÍ <span>ONLINE</span></h1>${sub?`<p>${sub}</p>`:''}</div></header>`;
   const pw=(id,label,ac='current-password')=>`<label for="${id}">${label}</label><div class="pw-field"><input id="${id}" name="${id}" type="password" autocomplete="${ac}" required minlength="${ac==='new-password'?8:1}" maxlength="72"><button type="button" class="pw-toggle" data-toggle="${id}" aria-label="Hiện mật khẩu" aria-pressed="false">${U.icon('eye')}</button></div>`;
   function wire(root){
     root.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const i=root.querySelector('#'+b.dataset.toggle);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Ẩn mật khẩu':'Hiện mật khẩu');});

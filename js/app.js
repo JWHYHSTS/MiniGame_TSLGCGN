@@ -53,10 +53,10 @@
           <div class="pd-fortress"><img src="assets/images/fortress.svg" alt=""><span class="pd-core"></span><span class="pd-beam"></span></div>
           <div class="pd-steam">${'<i></i>'.repeat(8)}</div><div class="pd-embers">${'<i></i>'.repeat(14)}</div>${skyline(3,18,30,110,'pd-sk near')}<div class="pd-pipes"></div></div>
         <div class="pd-menu-copy">
-          <p class="pd-lesson">${U.icon('book')}<span>Bài 11 – Tỉ số lượng giác của góc nhọn</span><i></i><span>Toán 9</span><i></i><span>Kết nối tri thức với cuộc sống</span></p>
+          <p class="pd-lesson">${U.icon('book')}<span>Tỉ số lượng giác của góc nhọn</span><i></i><span>Toán 9</span><i></i><span>Kết nối tri thức với cuộc sống</span></p>
           <div class="pd-title">${emblem()}<h1><small>TRIGONOMETRY DEFENSE</small>PHÁO ĐÀI<span>CƠ KHÍ</span></h1></div>
           <p class="pd-motto"><b>Mỗi bản vẽ đúng,</b> một phòng tuyến mạnh hơn.</p>
-          <div class="pd-actions">${session?`<button class="primary big" id="continue-journey">${U.icon('play')}<span>TIẾP TỤC<small>Khu ${session.map} · ${C.MAPS[session.map-1].name} · Bản vẽ ${session.index+1}</small></span>${U.icon('arrow')}</button><button class="secondary" id="start-journey">${U.icon('map')}BẢN ĐỒ HÀNH TRÌNH</button>`:`<button class="primary big" id="start-journey">${U.icon('shield')}<span>BẮT ĐẦU HÀNH TRÌNH<small>6 khu vực · 67 bản vẽ · 6 robot chỉ huy</small></span>${U.icon('arrow')}</button>`}</div>
+          <div class="pd-actions">${session?`<button class="primary big" id="continue-journey">${U.icon('play')}<span>TIẾP TỤC<small>Khu ${session.map} · ${C.MAPS[session.map-1].name} · Bản vẽ ${session.index+1}</small></span>${U.icon('arrow')}</button><button class="secondary" id="start-journey">${U.icon('map')}BẢN ĐỒ HÀNH TRÌNH</button>`:`<button class="primary big" id="start-journey">${U.icon('shield')}<span>BẮT ĐẦU HÀNH TRÌNH</span>${U.icon('arrow')}</button>`}</div>
           <nav class="pd-nav" aria-label="Chức năng">
             <button data-go="practice">${U.icon('target')}<b>Luyện tập kiến thức</b><small>${review?review+' câu chờ ôn':'Hỗ trợ · nhanh · ôn lỗi'}</small></button>
             ${T.Cloud?.isStudent()?`<button data-go="center" class="nav-online">${U.icon('grid')}<b>Trung tâm học sinh</b><small>${T.Cloud.unread?T.Cloud.unread+' thông báo mới':'Nhiệm vụ · lớp · xếp hạng'}</small></button>`:''}
