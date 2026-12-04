@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="robots" content="noindex">
+  <title>Trung tâm quản lý · Pháo đài Cơ Khí Online</title>
+  <link rel="icon" href="assets/icons/gear.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script defer src="vendor/supabase.js"></script>
+  <script defer src="js/online-config.js"></script>
+  <script defer src="js/export-lite.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua tới nội dung</a>
+  <div class="db-shell">
+    <aside class="db-side" aria-label="Điều hướng">
+      <a class="db-brand" href="index.html" title="Về game"><span class="db-gear" aria-hidden="true">⚙</span><span><b>PHÁO ĐÀI CƠ KHÍ</b><small>TRUNG TÂM QUẢN LÝ</small></span></a>
+      <nav id="nav"></nav>
+      <div class="db-me" id="me"></div>
+    </aside>
+    <main id="main" tabindex="-1"><div class="db-loading"><span class="spin" aria-hidden="true"></span> Đang kết nối máy chủ…</div></main>
+  </div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="dlg"></dialog>
+  <noscript>Bật JavaScript để dùng Trung tâm quản lý.</noscript>
+</body>
+</html>

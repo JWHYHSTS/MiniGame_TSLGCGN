@@ -77,7 +77,13 @@ test('Practice session from teacher (record:false) writes nothing',()=>{const a=
 
 /* ---------- files ---------- */
 test('All new modules and stylesheets are referenced locally by index.html',()=>{const html=fs.readFileSync(path.join(root,'index.html'),'utf8');for(const f of ['js/learning.js','js/hints.js','js/blueprint.js','js/practice.js','js/tutorial.js','js/sprites.js','js/battle-renderer.js','css/theme.css'])assert(html.includes(f),f);assert(!/https?:\/\//.test(html.replace(/<meta[^>]*>/g,'')));});
-test('No network, CDN or AI API used by any script',()=>{for(const f of fs.readdirSync(path.join(root,'js')).filter(f=>f.endsWith('.js'))){const s=fs.readFileSync(path.join(root,'js',f),'utf8');assert(!/fetch\(|XMLHttpRequest|https?:\/\//.test(s),f);}});
+/* v5 (justified change): the game core stays network-free, but the new online layer must talk to the
+   project's own Supabase backend. Those files are an explicit allow-list and may only reference the
+   configured Supabase/site URLs (and XML namespace strings for the XLSX writer). No CDN, no AI API. */
+test('No network, CDN or AI API used by any script',()=>{const ONLINE=new Set(['online-config.js','cloud.js','portal.js','student-center.js','dashboard.js','export-lite.js']);
+  for(const f of fs.readdirSync(path.join(root,'js')).filter(f=>f.endsWith('.js'))){const s=fs.readFileSync(path.join(root,'js',f),'utf8');assert(!/openai|anthropic|generativelanguage|cdn\.|unpkg|jsdelivr/i.test(s),f);
+    if(!ONLINE.has(f)){assert(!/fetch\(|XMLHttpRequest|https?:\/\//.test(s),f);continue;}
+    for(const m of s.matchAll(/https?:\/\/[^'"`\s)<]+/g))assert(/^https:\/\/hzdsznrovquxpogdqchm\.supabase\.co$|^https:\/\/minigame-tslgcgn-phao-dai-co-khi\.vercel\.app$|^http:\/\/schemas\.openxmlformats\.org\//.test(m[0]),f+': '+m[0]);}});
 
 const report={date:new Date().toISOString(),passed,failed,total:passed+failed,results};fs.writeFileSync(path.join(__dirname,'v4-results.json'),JSON.stringify(report,null,2));
 console.log(`V4 ${failed?'FAIL':'PASS'}: ${passed}/${passed+failed}`);if(failed)process.exitCode=1;

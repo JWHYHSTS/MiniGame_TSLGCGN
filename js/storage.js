@@ -6,14 +6,14 @@
   function safeWrite(key,value){memory[key]=value;try{localStorage.setItem(key,value);return true;}catch(_){return false;}}
   function load(){
     try{
-      const d=JSON.parse(safeRead(T.CONFIG.SAVE_KEY));if(!d||d.version!==1)return fresh();
+      const d=JSON.parse(safeRead(T.ns(T.CONFIG.SAVE_KEY)));if(!d||d.version!==1)return fresh();
       const f=fresh();d.maps=d.maps&&typeof d.maps==='object'?d.maps:{};d.settings={...f.settings,...d.settings};
       for(const key of ['master','music','sfx'])if(!Number.isFinite(d.settings[key])||d.settings[key]<0||d.settings[key]>1)d.settings[key]=f.settings[key];
       d.unlocked=Math.max(1,Math.min(6,Number(d.unlocked)||1));d.achievements=Array.isArray(d.achievements)?d.achievements:[];
       d.totals={...f.totals,...d.totals};return {...f,...d};
     }catch(_){return fresh();}
   }
-  const save=d=>safeWrite(T.CONFIG.SAVE_KEY,JSON.stringify(d));
+  const save=d=>{const ok=safeWrite(T.ns(T.CONFIG.SAVE_KEY),JSON.stringify(d));try{T.Storage.onSave?.(d);}catch(_){}return ok;};
   const reset=()=>{const d=fresh();save(d);return d;};
   function record(d,r){
     const old=d.maps[r.map]||{};

@@ -99,7 +99,7 @@
     answer(value){if(this.busy||this.paused||!this.questionOpen)return false;const r=this.run,q=this.q;
       const ok=T.Hints?T.Hints.check(q,value):(q.type==='calculate-ratio'||q.type==='special-angle'?M.equal(value,q.answer):JSON.stringify(value)===JSON.stringify(q.answer));r.attempts++;
       if(ok){this.busy=true;r.solved=true;r.correct++;r.streak++;r.maxCombo=Math.max(r.maxCombo,r.streak);r.lastGain=T.Scoring.points({streak:r.streak,wrong:r.wrong,hint:r.hintUsed,seconds:r.qSeconds});r.score+=r.lastGain;r.lastEnergy=this.defense.grantEnergy(r.streak);this.app.audio.sfx(r.streak>=5?'combo':'correct');
-        this.learn?.solve(r.learnSid,q);document.getElementById('challenge')?.classList.add('solved');const edge=typeof q.answer==='string'?document.querySelector(`[data-edge="${q.answer}"]`):null;edge?.classList.add('edge-correct');this.successFeedback();this.renderer?.fx?.({kind:'energy',amount:r.lastEnergy});}
+        this.learn?.solve(r.learnSid,q,value);document.getElementById('challenge')?.classList.add('solved');const edge=typeof q.answer==='string'?document.querySelector(`[data-edge="${q.answer}"]`):null;edge?.classList.add('edge-correct');this.successFeedback();this.renderer?.fx?.({kind:'energy',amount:r.lastEnergy});}
       else {r.streak=0;r.wrong=true;r.qWrong=(r.qWrong||0)+1;this.app.audio.sfx('wrong');this.learn?.wrong(r.learnSid,q);
         if(T.Blueprint&&this.bpRoot)T.Blueprint.wrong(this.bpRoot,this,q,value);else{const f=document.getElementById('feedback');if(f){f.className='feedback incorrect';f.innerHTML=`${U.icon('close')}<div><strong>CHƯA ĐÚNG · THỬ LẠI</strong><p>${U.e(T.Hints?.diagnose(q,value)||'Hãy kiểm tra lại và thử lần nữa.')}</p></div>`;}}}
       this.updateHUD();this.checkpoint();return ok;

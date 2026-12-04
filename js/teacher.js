@@ -20,10 +20,24 @@
   }
   class Teacher{
     constructor(app){this.app=app;this.authenticated=false;this.map=1;this.tab='overview';this.filters={q:'',map:'all',type:'all',diff:'all',skill:'all'};this.source='device';this.imported=T.Learning?new T.Learning.TeacherData():null;}
+    /* v5: no password in JavaScript any more. The local teaching tools open only for an
+       account the SERVER reports as an approved teacher or admin (profile read through RLS
+       at start-up). Real class data lives in dashboard.html behind Supabase Auth + RLS. */
     open(){
-      if(this.authenticated){this.show();return;}const game=this.app.game;if(game)game.setPause(true);
-      U.modal('Chế độ giáo viên',`<p>Nhập mật khẩu để mở Trung tâm điều khiển giáo viên.</p><form id="teacher-login"><label for="teacher-password">Mật khẩu giáo viên</label><input id="teacher-password" type="password" inputmode="numeric" autocomplete="off" required><p id="teacher-error" role="alert"></p><button class="primary" type="submit">${U.icon('teacher')}MỞ TRUNG TÂM GIÁO VIÊN</button></form><p class="muted small">Lưu ý: mật khẩu này chỉ giới hạn truy cập giao diện trong game chạy offline, không phải hệ thống bảo mật tài khoản.</p>`,{afterClose:()=>game?.setPause(false)});
-      document.getElementById('teacher-login').onsubmit=ev=>{ev.preventDefault();if(document.getElementById('teacher-password').value!==T.CONFIG.TEACHER_PASSWORD){document.getElementById('teacher-error').textContent='Mật khẩu chưa đúng.';return;}this.authenticated=true;U.closeModal();this.show();};
+      const C=T.Cloud,game=this.app.game;if(game)game.setPause(true);const resume=()=>game?.setPause(false);
+      if(C?.canTeach?.()){
+        const p=C.profile||{};
+        U.modal('Chế độ giáo viên',`<p>Đang đăng nhập: <b>${U.e(p.display_name||p.email||'')}</b> · ${p.role==='admin'?'Quản trị viên':'Giáo viên'}</p>
+          <div class="dialog-actions"><a class="primary" href="dashboard.html">${U.icon('grid')}TRUNG TÂM QUẢN LÝ LỚP</a><button class="secondary" data-local>${U.icon('book')}CÔNG CỤ DẠY HỌC TRÊN MÁY NÀY</button></div>
+          <p class="muted small">Trung tâm quản lý: lớp học, mã lớp, nhiệm vụ, thống kê, xuất Excel/CSV — dữ liệu thật trên máy chủ, được phân quyền theo tài khoản.<br>Công cụ trên máy: xem ngân hàng câu hỏi, trình chiếu, chơi thử khu vực (không ghi kết quả).</p>`,{afterClose:resume});
+        document.querySelector('[data-local]').onclick=()=>{this.authenticated=true;U.closeModal();this.show();};
+        return;
+      }
+      const pending=C?.profile?.role==='teacher';
+      U.modal('Chế độ giáo viên',`<p>${pending?'Tài khoản giáo viên của bạn <b>đang chờ quản trị viên duyệt</b>. Khi được duyệt, chế độ giáo viên sẽ mở.':'Chế độ giáo viên cần <b>tài khoản giáo viên đã được quản trị viên duyệt</b>.'}</p>
+        ${C?.available&&!pending?`<div class="dialog-actions"><button class="primary" data-login>${U.icon('teacher')}ĐĂNG NHẬP / ĐĂNG KÝ GIÁO VIÊN</button></div>`:''}
+        ${C?.available?'':'<p class="muted small">Bản chạy ngoại tuyến không có kết nối máy chủ nên không mở được chế độ giáo viên. Hãy dùng bản online.</p>'}`,{afterClose:resume});
+      document.querySelector('[data-login]')?.addEventListener('click',()=>{U.closeModal();T.Portal?.show({tab:'teacher',allowClose:true});});
     }
     show(){
       if(!this.authenticated)return;this.app.closeGame();this.app.scenery.set('menu');this.app.audio.setScene('menu');this.app.view='teacher';

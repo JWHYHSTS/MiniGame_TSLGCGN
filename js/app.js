@@ -59,6 +59,7 @@
           <div class="pd-actions">${session?`<button class="primary big" id="continue-journey">${U.icon('play')}<span>TIẾP TỤC<small>Khu ${session.map} · ${C.MAPS[session.map-1].name} · Bản vẽ ${session.index+1}</small></span>${U.icon('arrow')}</button><button class="secondary" id="start-journey">${U.icon('map')}BẢN ĐỒ HÀNH TRÌNH</button>`:`<button class="primary big" id="start-journey">${U.icon('shield')}<span>BẮT ĐẦU HÀNH TRÌNH<small>6 khu vực · 67 bản vẽ · 6 robot chỉ huy</small></span>${U.icon('arrow')}</button>`}</div>
           <nav class="pd-nav" aria-label="Chức năng">
             <button data-go="practice">${U.icon('target')}<b>Luyện tập kiến thức</b><small>${review?review+' câu chờ ôn':'Hỗ trợ · nhanh · ôn lỗi'}</small></button>
+            ${T.Cloud?.isStudent()?`<button data-go="center" class="nav-online">${U.icon('grid')}<b>Trung tâm học sinh</b><small>${T.Cloud.unread?T.Cloud.unread+' thông báo mới':'Nhiệm vụ · lớp · xếp hạng'}</small></button>`:''}
             <button data-go="profile">${U.icon('chart')}<b>Hồ sơ học tập</b><small>${p?.items?`${p.solved} câu đã giải`:'Chưa có dữ liệu'}</small></button>
             <button data-go="achievements">${U.icon('trophy')}<b>Thành tích</b><small>${this.save.achievements.length} đã mở</small></button>
             <button data-go="help">${U.icon('hint')}<b>Hướng dẫn chơi</b><small>Luật chơi + hướng dẫn tương tác</small></button>
@@ -67,7 +68,7 @@
         </div></section>`;
       this.transition();
       document.getElementById('start-journey').onclick=()=>{this.audio.unlock();this.audio.sfx('click');this.world();};document.getElementById('continue-journey')?.addEventListener('click',()=>this.start(session.map,true));
-      this.root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{this.audio.unlock();this.audio.sfx('click');({practice:()=>this.practiceHub(),profile:()=>this.profile(),achievements:()=>this.achievements(),help:()=>this.help(),teacher:()=>this.teacher.open(),settings:()=>this.settings()})[b.dataset.go]();});
+      this.root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{this.audio.unlock();this.audio.sfx('click');({center:()=>T.StudentCenter.open(this,'assignments'),practice:()=>this.practiceHub(),profile:()=>this.profile(),achievements:()=>this.achievements(),help:()=>this.help(),teacher:()=>this.teacher.open(),settings:()=>this.settings()})[b.dataset.go]();});
     }
     /* ---------- CAMPAIGN MAP ---------- */
     world(selected){this.closeGame();this.scenery.set('world');this.audio.setScene('menu');const total=T.Achievements.totals(this.save),positions=[[12,72],[30,38],[47,70],[64,34],[80,66],[88,20]],prof=this.learning?.profile();
@@ -175,5 +176,16 @@
       root.querySelector('[data-export]')?.addEventListener('click',()=>{const rows=T.Learning.rowsFrom(this.learning.data).filter(x=>x.sessionId===r.learnSid);U.download(`ket-qua-khu-${r.map}-${(r.learnSid||'').slice(-6)}.csv`,T.Learning.toCSV(rows),'text/csv');});}
     mapName(id){return C.MAPS[id-1].name;}
   }
-  document.addEventListener('DOMContentLoaded',()=>{try{T.app=new App();const l=document.getElementById('loading');if(l){l.classList.add('done');setTimeout(()=>l.remove(),600);}}catch(e){document.getElementById('loading').innerHTML='<p>Chưa mở được pháo đài. Hãy giải nén toàn bộ folder rồi mở lại index.html.</p>';console.error(e);}});
+  /* v5 boot: resolve the account first (server profile → role), so that the local save is
+     read from the right per-account namespace before the game is built. */
+  document.addEventListener('DOMContentLoaded',async()=>{
+    let r={mode:'guest'};
+    try{if(T.Cloud)r=await T.Cloud.boot();}catch(err){console.error(err);r={mode:'guest'};}
+    try{
+      if(r.mode==='portal')await T.Portal.show({error:r.error});
+      else if(r.mode==='recovery'){await T.Portal.recovery();return;}
+      else if(r.mode==='pending'||r.mode==='blocked'||r.mode==='norole')await T.Portal.status(r.mode);
+      T.app=new App();T.Portal?.mountAccount(T.app);if(r.offerImport)T.Portal.offerImport(T.app);
+      const l=document.getElementById('loading');if(l){l.classList.add('done');setTimeout(()=>l.remove(),600);}
+    }catch(e){document.getElementById('loading').innerHTML='<p>Chưa mở được pháo đài. Hãy giải nén toàn bộ folder rồi mở lại index.html.</p>';console.error(e);}});
 })(Trig);
